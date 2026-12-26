@@ -18,12 +18,17 @@ const documents=fs.readdirSync('docs').sort().map(name=>({
 fs.mkdirSync('index',{recursive:true})
 fs.writeFileSync('index/catalog.json',JSON.stringify(documents))
 const corpus=JSON.parse(fs.readFileSync('index/catalog.json','utf8'))
+const windows=JSON.parse(fs.readFileSync('windows.json','utf8'))
 const engine=lite.getRetrievalEngine()
 engine.register({
   describe:()=>({name:'lab-bm25',type:'bm25',description:'scoped catalog',status:'active',capabilities:['search']}),
   async retrieve(q,opts){
-    const scores=bm25Scores(q,corpus.map(d=>d.content))
-    return corpus.map((d,i)=>({...d,score:scores[i]})).filter(d=>d.score>0)
+    const active=windows.enabled?corpus.filter(d=>{
+      const [lo,hi]=windows.ranges[d.id]
+      return lo<=windows.dates[q] && windows.dates[q]<hi
+    }):corpus
+    const scores=bm25Scores(q,active.map(d=>d.content))
+    return active.map((d,i)=>({...d,score:scores[i]})).filter(d=>d.score>0)
       .sort((a,b)=>b.score-a.score).slice(0,opts.topK)
   }
 })

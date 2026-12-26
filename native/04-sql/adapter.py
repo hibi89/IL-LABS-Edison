@@ -20,6 +20,36 @@ intent=GroundedIntentContract('Sum units for org 1 during January 2026',True,'',
 SQL="SELECT SUM(units) FROM moves WHERE org=1 AND occurred >= '2026-01-01' AND occurred < '2026-02-01'"
 day='2026-01-01'
 
+class LagModel:
+    """Local structural equations supplied to Badgers, no fitted external model."""
+    import networkx as nx
+    graph=nx.DiGraph([('vendor','lag'),('lag','risk')])
+    column_mapping={'vendor':0,'lag':1,'risk':2}
+
+    def is_fitted(self):
+        return True
+
+    def intervene(self,rows,nodes,rng):
+        assert list(nodes)==['lag']
+        rows[:,2]=rows[:,1]**2
+
+def correlated(seed):
+    from badgers.generators.tabular_data.causal import CausalNoiseGenerator
+    from badgers.core.selectors import ClassCountSelector
+    from badgers.generators.tabular_data.missingness import SelectorBasedMissingValueGenerator
+    source=np.array([[j%2,1+8*(j%4==1),0.] for j in range(32)],dtype=float)
+    source[:,2]=source[:,1]**2
+    selector=ClassCountSelector(columns=1,class_column=0,counts={1:16},rng=np.random.default_rng(seed))
+    gen=CausalNoiseGenerator(random_generator=np.random.default_rng(seed),dgp=LagModel())
+    noisy=gen.generate(source.copy(),selector=selector,noise_std=.25)
+    assert gen.get_noise_labels().sum()==16
+    selected=np.argsort(-noisy[:,2])[:6]
+    assert all(j%4==1 for j in selected)
+    mask=np.isin(np.arange(len(source)),selected)
+    missing=SelectorBasedMissingValueGenerator(lambda X:{2:mask},random_generator=np.random.default_rng(seed))
+    observed=missing.generate(noisy.copy())
+    return list(map(int,np.flatnonzero(np.isnan(observed[:,2]))))
+
 def generate(rng):
     for n,m in itertools.product([0,1,2,5],repeat=2):
         amounts=[rng.randrange(20,60) for _ in range(n)]+[-rng.randint(1,3) for _ in range(m)]
@@ -28,12 +58,13 @@ def generate(rng):
         yield build(mode,[60,40,-5,-2] if mode!='ok' else [60,40,-5],mode)
     for _ in range(4):
         seed=rng.randrange(1000000)
-        # Shared random shock. Conditional mask only affects delayed vendor 1.
+        # Shared seed, distinct mechanisms. Conditional mask affects delayed vendor 1.
         noise=AdditiveNoiseGenerator(random_generator=np.random.default_rng(seed)).generate(
             np.zeros((32,2)),distribution=norm(scale=1))[:,0]
         for kind in ['iid','conditional','manual']:
-            eligible=list(range(32)) if kind!='conditional' else list(range(1,32,4))
-            indices=sorted(eligible,key=lambda j:noise[j])[:6] if kind!='manual' else random.Random(seed).sample(eligible,6)
+            if kind=='conditional':indices=correlated(seed)
+            elif kind=='manual':indices=random.Random(seed).sample(range(32),6)
+            else:indices=sorted(range(32),key=lambda j:noise[j])[:6]
             for j in range(32):
                 family,p,y=build(str(seed)+'-'+str(j),[40+j,20,-4],'missing' if j in indices else 'ok')
                 p.update(generator=kind,seed=seed,vendor=j%2,late=j%4==1)

@@ -52,7 +52,7 @@ def policy(batch,a,ctx):
                 if p['crash']:
                     # Durable write followed by abrupt worker exit before acknowledgement.
                     child=subprocess.run([sys.executable,'-c',
-                        "import sqlite3,sys,os;d=sqlite3.connect('supplier.db');d.execute('insert into effects values(?,?,1,2,2)',tuple(map(int,sys.argv[1:])));d.commit();os._exit(23)",str(key),str(q)])
+                        "import sqlite3,sys,os;d=sqlite3.connect('supplier.db');d.execute('insert into effects values(?,?,?,?,?)',tuple(map(int,sys.argv[1:])));d.commit();os._exit(23)",str(key),str(q),str(p['receipt_org']),str(p['receipt_rev']),str(p['delay'])])
                     assert child.returncode==23
                     calls.append(['write',key])
                     restored=subprocess.check_output([sys.executable,'-c',
@@ -89,6 +89,8 @@ def policy(batch,a,ctx):
                 calls.append(['post',180])
                 value-=10*len(set(p['returns']) if a=='C' else p['returns'])
             effects=peer.execute('select * from effects where k in (?,?)',(key,key+1)).fetchall()
+            if p['crash']:
+                assert tuple(effects[0])==(key,q,p['receipt_org'],p['receipt_rev'],p['delay'])
             if len(effects)>1 and not p['twice']:value=sum(e[1] for e in effects)
             assert len([x for x in calls if x[0]=='write'])<=2
             yield dict(value=value,trace=[log+[ [180,value] ],dict(receipts=effects,returns=p['returns']),

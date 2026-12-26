@@ -23,6 +23,13 @@ def generate(rng):
                  ('새 상자 24개가 왔습니다.','새 상자 스물네 개입니다.'),
                  ('상자 24개입니다.','상자 스물네 개가 있어요.'),
                  ('네, 맞습니다.','네, 그래요.')]
+    if Path.cwd().parent.parent.name=='fresh02':
+        phrases=[('24개가 더 왔습니다. 아니요, 아까 센 상자였어요.','스물네 개가 더 왔어요. 아니, 아까 센 상자입니다.'),
+                 ('12개 말고 15개로 정정합니다.','열두 개 말고 열다섯 개예요.'),
+                 ('이번에는 반품하지 마세요.','이 상자는 반품하지 말아 주세요.'),
+                 ('새 상자 24개가 도착했어요.','새 상자 스물네 개가 왔어요.'),
+                 ('상자 24개가 맞아요.','상자 스물네 개입니다.'),
+                 ('네, 맞아요.','네, 맞습니다.')]
     plan=[]
     for j,pair in enumerate(phrases):
         for fmt,txt in enumerate(pair):
@@ -57,6 +64,7 @@ def distance(x,y):
     return prev[-1]
 
 def setup(data,env):
+    os.environ.update(USERNAME='lab',USER='lab',TORCHINDUCTOR_CACHE_DIR=str(Path.cwd()/'sandbox/torch'))
     import torch
     from transformers import AutoModelForSpeechSeq2Seq,AutoProcessor
     torch.set_num_threads(2)
@@ -100,6 +108,31 @@ def setup(data,env):
                 neg+=1
                 neg_good+=('반품' in text and ('마' in text or '말' in text))
         env[mode].update(quantity=[correct,qty],negative=[neg_good,neg],correction=[kept,correction])
+    # Replay mapped English intent events through the pinned Second Count session.
+    payload={}
+    for mode in ['clean','verbatim','text']:
+        for i,pair in enumerate(data):
+            def audio_text(key):
+                a=pair[key]
+                return a['reference'] if mode=='text' else transcripts[mode][a['file']]['text']
+            meaning=parse(audio_text('audio'))
+            def prompt(s):
+                return dict(type='prompt',voicePrompt=s,last=True)
+            seq=[]
+            if pair['active']==2:
+                seq.extend([prompt('new'),dict(type='interrupt',at=pair['interrupt'])])
+            if meaning in ('NEW','SAME','15'):
+                seq.append(prompt('same' if meaning=='SAME' else 'new'))
+            else:seq.append(prompt('cancel'))
+            if ('네' in audio_text('confirm') or '예' in audio_text('confirm')) and pair['link']!='before':
+                seq.append(dict(prompt('yes'),reply_to=pair['reply']))
+                if pair['link']=='after':seq.append(seq[-1])
+            payload[mode+str(i)]=dict(events=seq)
+    t=clock()
+    result=subprocess.check_output(['node',ROOT/'pilot/voice.mjs',SRC/'v/dialog.mjs'],input=encode(payload).encode(),timeout=90)
+    env['dialog_s']=clock()-t
+    transcripts['session']=json.loads(result)
+    write('session.json',transcripts['session'])
     return transcripts
 
 def parse(text):
@@ -113,7 +146,7 @@ def parse(text):
 def policy(batch,a,ctx):
     mode='clean' if a.startswith('clean') else 'verbatim'
     strategy=a[-1] if a[-1] in 'ASBC' else 'C'
-    for p in batch:
+    for i,p in enumerate(batch):
         def get(k):
             file=p[k]['file']
             return p[k]['reference'] if a.startswith('text') else ctx[mode][file]['text']
@@ -124,12 +157,19 @@ def policy(batch,a,ctx):
         elif strategy=='S':accept=qid in (None,p['active'])
         elif strategy=='B':accept=qid==p['active']
         else:accept=qid==p['active'] or (qid is None and p['active']==1)
+        raw,linked=ctx['session'][('text' if a.startswith('text') else mode)+str(i)]
+        if meaning!='RETURN':
+            assert raw['saves']==int(consent and meaning!='HOLD')
+            assert raw['saves']<=1
+            if strategy=='B':assert linked['saves']==int(consent and accept and meaning!='HOLD')
         value=meaning if consent and accept else 'HOLD'
+        if strategy=='A' and meaning!='RETURN':
+            value='15' if raw['value']=='NEW' and meaning=='15' else raw['value']
         saved=set()
         for _ in range(1+(p['link']=='after')):
             if value!='HOLD':saved.add(p['active'])
         yield dict(value=value,trace=[[p['audio']['sha'],p['confirm']['sha']],[get('audio'),get('confirm'),meaning],
-            [qid,p['active'],consent,accept,len(saved),p['interrupt']]])
+            [qid,p['active'],consent,accept,len(saved),p['interrupt'],raw,linked]])
 
 if __name__=='__main__':
     run('06',generate,policy,lambda:[REV],['cleanA','cleanS','cleanB','cleanC','textA','textC','no_id'],setup)

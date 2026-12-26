@@ -6,7 +6,7 @@ import re
 def generate(rng):
     for k,word in enumerate(['remote','cost','return','nebius']):
         ref=word+str(rng.randrange(1000,9999))
-        for state in range(8):
+        for state in range(9):
             tag=ref+'x'+str(state)
             base=500000 if k==3 else rng.randint(3,30)
             now=9 if state==0 else (20 if state==2 else 14)
@@ -23,16 +23,17 @@ def generate(rng):
             if state==4:add(5,10,20,base+3,'team','exception')
             if state==5:add(6,10,20,0,'all','withdrawn')
             if state==6:docs.pop(1)
-            if state==7:
+            if state>=7:
                 # Historical versions compete for top-k with a current exception.
                 add(7,-30,-20,base+5)
                 add(8,-20,-10,base+4)
                 add(9,10,20,base,'team','exception')
+                if state==8:add(10,10,20,base+4,'team','exception')
             docs.append(dict(docs[0],access='org2',clause_id='forbidden'))
-            ix=[0,1,2,3,None,None,None,5][state]
+            ix=[0,1,2,3,None,None,None,5,None][state]
             for phrase in [word+' policy',word[:-1]+' threshold']:
                 for offset in ([-1,0,1] if k==3 else [0]):
-                    amount=([500000,750000,1000000,500000,500000,750000,750000,500000][state]+offset) if k==3 else None
+                    amount=([500000,750000,1000000,500000,500000,750000,750000,500000,500000][state]+offset) if k==3 else None
                     y='HOLD' if ix is None else [docs[ix]['clause_id'],docs[ix]['num'] if amount is None else int(offset>=0)]
                     yield ref,dict(query=tag+' '+phrase,docs=docs,at=now,unit='team',amount=amount),y
 
@@ -46,7 +47,7 @@ def decide(p,rank,a):
     elif a in ('B','C','verify'):
         if any(d['kind']=='withdrawn' for d in active):live=[];status='withdrawn'
         if not any(d['unit']=='all' for d in active):live=[];status='missing base'
-        if a=='C' and len(docs)!=sum(d['access']=='org1' for d in p['docs']):live=[];status='incomplete'
+        if a=='C' and len(active)!=sum(d['access']=='org1' and d['valid_from']<=p['at']<d['valid_to_exclusive'] for d in p['docs']):live=[];status='incomplete'
     if len(live)!=1:return 'HOLD',status
     d=live[0]
     return [d['clause_id'],d['num'] if p['amount'] is None else int(p['amount']>=d['num'])],status
@@ -58,6 +59,8 @@ def policy(batch,a,ctx):
     if a in ['B','C','retrieve']:
         Path('docs').mkdir()
         for key,d in pool.items():Path('docs',key+'.md').write_text(d['body'],encoding='utf8')
+        write('windows.json',dict(dates={p['query']:p['at'] for p in batch},enabled=a=='C',
+            ranges={i:[d['valid_from'],d['valid_to_exclusive']] for i,d in pool.items()}))
         write('queries.json',sorted(set(p['query'] for p in batch)))
         core=LOCAL/'02/node_modules/@autorag/librarian/dist/core.js'
         with open('node.log','wb') as f:
@@ -73,7 +76,8 @@ def policy(batch,a,ctx):
             hits=raw['ranks'][q]['results']
             ids=list(dict.fromkeys(m for h in hits for m in re.findall(r'[a-z]+[0-9]+x[0-9]v[0-9]',str(h[:2])) if m in pool))
         else:
-            ids=sorted(pool,key=lambda i:-len(set(q.split())&set(pool[i]['body'].split())))[:5]
+            eligible=[i for i,d in pool.items() if a!='S_window' or d['valid_from']<=p['at']<d['valid_to_exclusive']]
+            ids=sorted(eligible,key=lambda i:-len(set(q.split())&set(pool[i]['body'].split())))[:5]
         rank=[pool[i] for i in ids[:5]]
         value,status=decide(p,rank,a)
         yield dict(value=value,trace=[ids[:5],dict(answer=value,facets=status),dict(hold=value=='HOLD',
@@ -90,4 +94,4 @@ def finish(data,gold,obs,env,ctx):
     if not any(r['trace'][0] for r in obs['B']):env['partial']='empty index'
 
 if __name__=='__main__':
-    run('02',generate,policy,lambda:['@autorag/librarian 2.19.0 Lite registered bm25Scores','2612.25259 facet checks only'],['verify','retrieve'],finish=finish)
+    run('02',generate,policy,lambda:['@autorag/librarian 2.19.0 Lite registered bm25Scores','2612.25259 facet checks only'],['verify','retrieve','S_window'],finish=finish)
