@@ -1,0 +1,5 @@
+{
+  "dependencies": {
+    "@autorag/librarian": "^2.19.0"
+  }
+}

@@ -2,7 +2,7 @@ from pathlib import Path
 import sys
 sys.path.insert(0,str(Path(__file__).resolve().parents[2]))
 from native.bench import *
-import heapq,itertools
+import itertools
 sys.path.insert(0,str(SRC/'ml'))
 from benchmarks.operations import sample,snapshot,split
 from benchmarks.later import CUTOFF,END
@@ -79,6 +79,7 @@ def measure(err):
 
 def finish(data,gold,obs,env,ctx):
     os.environ['MLFLOW_ALLOW_FILE_STORE']='true'
+    os.environ['MLFLOW_DISABLE_AGENT_HINT']='true'
     t=clock()
     import mlflow
     from mlflow import MlflowClient

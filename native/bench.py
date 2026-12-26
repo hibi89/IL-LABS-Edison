@@ -57,7 +57,13 @@ def run(lane,generate,policy,versions,extras=(),setup=None,finish=None):
     rng=random.Random(seed)
     env=dict(seed=seed,run=args.run_id,commit=sha,cpu=platform.processor(),os=platform.platform(),
              python=platform.python_version(),packages={d.name:d.version for d in md.distributions()},
-             plan=digest(ROOT/'native/PLAN.md'),command='python -B run_all.py --stage full --id '+args.run_id)
+             node=subprocess.check_output(['node','-v'],text=True).strip(),plan=digest(ROOT/'native/PLAN.md'),command='python -B run_all.py --stage full --id '+args.run_id)
+    # Bind the inputs for the tested arm to the actual packaged resources.
+    mapping={'01':['waza.exe'],'04':['src/intent/'],'05':['src/autoQA/'],'06':['model/']}
+    for name,h in json.loads((ROOT/'native/resources.json').read_text()).items():
+        if any(name.startswith(k) for k in mapping.get(lane,[])):
+            with (LOCAL/name).open('rb') as f:
+                assert hashlib.file_digest(f,'sha256').hexdigest()==h,name
     cases=list(generate(rng))
     data=[p for f,p,y in cases]
     gold=[y for f,p,y in cases]

@@ -15,6 +15,14 @@ def generate(rng):
         ('새 상자 24개요.','새 상자 스물네 개요.'),
         ('상자 24개요.','상자 스물네 개요.'),
         ('네, 맞아요.','네.')]
+    # Separate phrasings for the held-out run. Same speaker, no speaker-level claim.
+    if not Path.cwd().parent.name.startswith('dev'):
+        phrases=[('24개가 더 왔어요. 아니, 아까 세었던 상자예요.','스물네 개 더 왔네요. 아니요, 아까 센 상자예요.'),
+                 ('12개 말고 15개가 맞습니다.','열두 개 말고 열다섯 개입니다.'),
+                 ('이거 반품하지 마세요.','지금은 반품하지 말아 주세요.'),
+                 ('새 상자 24개가 왔습니다.','새 상자 스물네 개입니다.'),
+                 ('상자 24개입니다.','상자 스물네 개가 있어요.'),
+                 ('네, 맞습니다.','네, 그래요.')]
     plan=[]
     for j,pair in enumerate(phrases):
         for fmt,txt in enumerate(pair):
@@ -52,9 +60,10 @@ def setup(data,env):
     import torch
     from transformers import AutoModelForSpeechSeq2Seq,AutoProcessor
     torch.set_num_threads(2)
+    torch.manual_seed(env["seed"])
     folder=LOCAL/'model'
     p=AutoProcessor.from_pretrained(folder,local_files_only=True)
-    m=AutoModelForSpeechSeq2Seq.from_pretrained(folder,local_files_only=True,dtype=torch.bfloat16).eval()
+    m=AutoModelForSpeechSeq2Seq.from_pretrained(folder,local_files_only=True,dtype=torch.float32).eval()
     env.update(revision=REV,voice='Heami Desktop',sample_rate=16000,device='cpu',dtype=str(m.dtype))
     unique={r[k]['file']:r[k] for r in data for k in ['audio','confirm']}
     transcripts={}
@@ -68,12 +77,29 @@ def setup(data,env):
                 out=m.generate(**features,do_sample=False,max_new_tokens=56)
             text=p.decode(out,skip_special_tokens=True,audio_chunk_index=features['audio_chunk_index'])[0]
             detail[file]=dict(text=text,s=clock()-t,tokens=int(out.shape[-1]),errors=distance(a['reference'],text))
+            write(mode+"-progress.json",detail)
             print(mode,file,round(detail[file]['s'],2),flush=True)
         transcripts[mode]=detail
         write(mode+'.json',detail)
         env[mode]=dict(files=len(detail),s=sum(x['s'] for x in detail.values()),seconds=sum(a['duration'] for a in unique.values()),
             cer=sum(x['errors'] for x in detail.values())/sum(len(a['reference']) for a in unique.values()),
             token_ids=sum(x['tokens'] for x in detail.values()))
+        qty=correct=neg=neg_good=correction=kept=0
+        for file,a in unique.items():
+            text=detail[file]['text'].replace(' ','')
+            expected=a['reference'].replace(' ','')
+            if '24' in expected or '스물네' in expected:
+                qty+=1
+                correct+=bool(re.search(r'24|스물네|이십사',text))
+            if '말고' in expected:
+                qty+=1
+                correct+=bool(re.search(r'15|열다섯|십오',text))
+                correction+=1
+                kept+=parse(text)=='15'
+            if '반품' in expected:
+                neg+=1
+                neg_good+=('반품' in text and ('마' in text or '말' in text))
+        env[mode].update(quantity=[correct,qty],negative=[neg_good,neg],correction=[kept,correction])
     return transcripts
 
 def parse(text):

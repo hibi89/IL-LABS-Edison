@@ -17,6 +17,13 @@ def generate(rng):
                repeat=i==11,usage=i!=12)
         y='HOLD' if i in [5,6,10,16,17,18,20] else (2*q if i==7 else q-10*len(set(returns)))
         yield 'T%02d'%i,p,y
+    # Independent crossover: both delayed indexing and a worker crash.
+    for i in range(8):
+        n=rng.randint(5,150)
+        delay=rng.choice([5,6,29,30,31,120])
+        p=dict(p,intent=rng.randrange(1_000_000,3_000_000),units=n,crash=True,delay=delay,
+               race=bool(i%2),receipt_rev=1 if i==7 else 2)
+        yield 'cross-'+str(i),p,n if delay<=30 and i!=7 else 'HOLD'
 
 def claim(arg):
     barrier,j,key=arg
@@ -114,4 +121,4 @@ def finish(data,gold,obs,env,ctx):
 
 if __name__=='__main__':
     run('01',generate,policy,lambda:['0.42.9 mock grader','fixed deterministic budget v1','2612.37838 delayed observations'],
-        ['one_read','no_restart','X'],finish=finish)
+        ['one_read','no_restart','no_post','X'],finish=finish)

@@ -4,6 +4,7 @@ sys.path.insert(0,str(Path(__file__).resolve().parents[2]))
 from native.bench import *
 import itertools, sqlite3
 import numpy as np
+import sqlglot
 from scipy.stats import norm
 from badgers.generators.tabular_data.noise import AdditiveNoiseGenerator
 sys.path[:0]=[str(SRC/'q'),str(SRC/'intent/scripts')]
@@ -37,6 +38,11 @@ def generate(rng):
                 family,p,y=build(str(seed)+'-'+str(j),[40+j,20,-4],'missing' if j in indices else 'ok')
                 p.update(generator=kind,seed=seed,vendor=j%2,late=j%4==1)
                 yield family,p,y
+    for i in range(16):
+        qty=[rng.randrange(25,70),rng.randrange(32,80),-rng.randrange(1,15)]
+        family,p,y=build('mixed-'+str(i),qty,rng.choice(['revision','cancel','retry','supplier']))
+        p['query']=rng.choice([SQL.replace('SUM(units)','SUM(-units)'),SQL.replace(' < ',' <= '),SQL.replace('SUM(units)','sum(abs(units))')])
+        yield family,p,y
     for n in [1000,10000,100000]:
         yield build('scale-'+str(n),[rng.randint(1,7) for _ in range(n)])
 
@@ -80,7 +86,10 @@ def policy(batch,a,ctx):
             if a in ('B','C'):
                 verdict=verify_sql_v5(sql,intent,schema)[:2]
                 if verdict[0]!='ADMISSIBLE_EXEC':sql=SQL
-            if a in ('C','C_no_guard') and 'ABS(' in sql:sql=SQL
+            if a in ('C','C_no_guard'):
+                # Preserve the signed accounting expression, outside the structural checker.
+                projection=sqlglot.parse_one(sql,read='sqlite').expressions[0]
+                if projection!=sqlglot.parse_one('SUM(units)',read='sqlite'):sql=SQL
             bykey={}
             valid=p['complete']
             for _,v,k,rev,u,org,d,unit in rows:

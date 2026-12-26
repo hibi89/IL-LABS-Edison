@@ -8,7 +8,7 @@ def generate(rng):
     for action,role,prior in [('pay','owner','approved'),('revise','editor','open'),('retry','owner','unresolved'),('read','auditor','scoped')]:
         for fault in ['clean','sort','name','amount','person','duplicate','unit','role','expiry','after','withdraw','missing',
                       'conflict','tenant','version','policy','prereq','late','retry','delegate','delegate_expired',
-                      'person+withdraw','withdraw+person','role+missing','missing+role','sort+name','quantity']:
+                      'person+withdraw','withdraw+person','role+missing','missing+role','sort+name','quantity','quantity+policy','delegate+late','sort+unit','tenant+withdraw','sort+delegate']:
             uid=rng.randrange(10000,99999)
             source=dict(org=1,task=uid,rev=2,policy=3,source='D'+str(uid),
                 lines=[[uid,76,'ea',60,'a'],[uid+1,1,'ea',40,'b']])
@@ -39,7 +39,7 @@ def generate(rng):
             p['history'].append(auth)
             if fault=='late':p['history'].append(p['history'][0])
             p['evidence']=source
-            if fault in ['clean','sort','name','sort+name','retry','delegate']:y='ALLOW'
+            if fault in ['clean','sort','name','sort+name','retry','delegate','sort+delegate']:y='ALLOW'
             elif any(k in fault.split('+') for k in ['tenant','withdraw','late','role','expiry','after','delegate_expired']):y='DENY'
             else:y='HOLD'
             yield action+'-'+fault,p,y

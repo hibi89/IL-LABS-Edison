@@ -8,19 +8,21 @@ from ag_ui.core import RunStartedEvent,RunFinishedEvent,StateSnapshotEvent,State
 chrome=Path(os.environ['LOCALAPPDATA'])/'ms-playwright/chromium_headless_shell-1248/chrome-headless-shell-win64/chrome-headless-shell.exe'
 
 def generate(rng):
-    for kind in ['normal','refused','stale','gap','duplicate','page','cache','foreign','return','delay','reconnect','event_only']:
+    for kind in ['normal','refused','stale','gap','duplicate','page','cache','foreign','return','delay','reconnect','event_only','reverse','gapstale']:
         rid=str(rng.randrange(100000,999999))
         for width,t in itertools.product([390,768,1366],[1,7]):
             late=t>5
-            missing=kind in ['gap','page','cache','foreign'] or (kind in ['delay','reconnect'] and not late)
+            missing=kind in ['gap','page','cache','foreign','gapstale'] or (kind in ['delay','reconnect'] and not late)
             disagree=kind in ['stale','refused','event_only'] or (kind=='return' and late)
             truth=('HOLD' if missing else 'INVESTIGATE') if late and (missing or disagree) else ('WAIT' if missing or disagree else 'DONE')
             seq=[1,2]
             if kind in ['gap','reconnect']:seq=[1,3]+([2] if late and kind=='reconnect' else [])
             if kind=='duplicate':seq.append(2)
             if kind=='cache':seq=[]
+            if kind=='reverse':seq=[2,1,2]
+            if kind=='gapstale':seq=[1,4]
             yield kind,dict(run=rid,thread='local',width=width,t=t,seq=seq,
-                dom='DONE',rev=1 if kind=='stale' else 2,
+                dom='DONE',rev=1 if kind in ('stale','gapstale') else 2,
                 api='DENY' if kind=='refused' else 'DONE',event='DENY' if kind=='event_only' else 'DONE',
                 ledger='RETURN' if kind=='return' and late else ('DENY' if kind=='refused' else 'DONE'),
                 org=2 if kind=='foreign' else 1,complete=kind!='page' and not(kind=='delay' and not late)),truth

@@ -6,7 +6,7 @@ import re
 def generate(rng):
     for k,word in enumerate(['remote','cost','return','nebius']):
         ref=word+str(rng.randrange(1000,9999))
-        for state in range(7):
+        for state in range(8):
             tag=ref+'x'+str(state)
             base=500000 if k==3 else rng.randint(3,30)
             now=9 if state==0 else (20 if state==2 else 14)
@@ -23,11 +23,16 @@ def generate(rng):
             if state==4:add(5,10,20,base+3,'team','exception')
             if state==5:add(6,10,20,0,'all','withdrawn')
             if state==6:docs.pop(1)
+            if state==7:
+                # Historical versions compete for top-k with a current exception.
+                add(7,-30,-20,base+5)
+                add(8,-20,-10,base+4)
+                add(9,10,20,base,'team','exception')
             docs.append(dict(docs[0],access='org2',clause_id='forbidden'))
-            ix=[0,1,2,3,None,None,None][state]
+            ix=[0,1,2,3,None,None,None,5][state]
             for phrase in [word+' policy',word[:-1]+' threshold']:
                 for offset in ([-1,0,1] if k==3 else [0]):
-                    amount=([500000,750000,1000000,500000,500000,750000,750000][state]+offset) if k==3 else None
+                    amount=([500000,750000,1000000,500000,500000,750000,750000,500000][state]+offset) if k==3 else None
                     y='HOLD' if ix is None else [docs[ix]['clause_id'],docs[ix]['num'] if amount is None else int(offset>=0)]
                     yield ref,dict(query=tag+' '+phrase,docs=docs,at=now,unit='team',amount=amount),y
 
@@ -57,10 +62,10 @@ def policy(batch,a,ctx):
         core=LOCAL/'02/node_modules/@autorag/librarian/dist/core.js'
         with open('node.log','wb') as f:
             subprocess.run(['node',Path(__file__).with_name('search.mjs'),core],check=True,
-                env=dict(os.environ,USERPROFILE=str(Path.cwd()),HOME=str(Path.cwd()),AUTORAG_STAGE2_UPGRADE='0'),
+                env=dict(os.environ,HF_HUB_OFFLINE='1',RAYON_NUM_THREADS='2',USERPROFILE=str(Path.cwd()),HOME=str(Path.cwd()),AUTORAG_STAGE2_UPGRADE='0'),
                 stdout=f,stderr=subprocess.STDOUT,timeout=400)
         raw=json.loads(Path('rank.json').read_text(encoding='utf8'))
-        costs.update(index_ms=raw['indexMs'],docs=len(pool),query_ms=sum(v['ms'] for v in raw['ranks'].values()))
+        costs.update(index_ms=raw['indexMs'],docs=raw['documents'],node_peak_KiB=raw['peakKiB'],query_ms=sum(v['ms'] for v in raw['ranks'].values()))
     ctx[a]=costs
     for p in batch:
         q=p['query']
@@ -85,4 +90,4 @@ def finish(data,gold,obs,env,ctx):
     if not any(r['trace'][0] for r in obs['B']):env['partial']='empty index'
 
 if __name__=='__main__':
-    run('02',generate,policy,lambda:['@autorag/librarian 2.19.0','2612.25259 facet checks only'],['verify','retrieve'],finish=finish)
+    run('02',generate,policy,lambda:['@autorag/librarian 2.19.0 Lite registered bm25Scores','2612.25259 facet checks only'],['verify','retrieve'],finish=finish)
