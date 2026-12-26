@@ -1,0 +1,6 @@
+{
+ "pay":{"role":"owner","clause":"P1","requires":"approved"},
+ "revise":{"role":"editor","clause":"R2","requires":"open"},
+ "retry":{"role":"owner","clause":"T3","requires":"unresolved"},
+ "read":{"role":"auditor","clause":"V4","requires":"scoped"}
+}
