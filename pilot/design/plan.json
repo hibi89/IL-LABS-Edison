@@ -1,0 +1,11 @@
+{
+  "version": 1, "source": "synthetic",
+  "legacy_seed": 4213,
+  "evaluation_seeds": [87231,87232,87233,87234,87235,87236,87237,87238],
+  "scope": "nebius / demo / p1",
+  "first_hour": 500, "end_exclusive": 800,
+  "profiles": ["steady","delayed","return","wave","special","ramp"],
+  "policy": {"window":20,"threshold":2.0,"clip":10.0},
+  "hold_rules": {"steady_mae_increase_minutes":0.1,"max_other_mae_increase_minutes":0.25,"required_delay_improvement":1.0,"new_mismatch_limit":0},
+  "comment": "Freeze parameters before the first comparison. Missing or immature labels are not zero. No release decisions."
+}

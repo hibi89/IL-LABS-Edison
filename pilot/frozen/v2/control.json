@@ -1,0 +1,16 @@
+{
+  "seed": 4213,
+  "source": "synthetic",
+  "evaluated": 286,
+  "pending": 14,
+  "fallback": 0,
+  "original": {
+    "mae": 1.365,
+    "under_by_over_5": 0
+  },
+  "delayed": {
+    "mae": 7.8341,
+    "under_by_over_5": 274
+  },
+  "deployment": "hold"
+}

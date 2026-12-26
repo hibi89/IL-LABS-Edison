@@ -1,0 +1,183 @@
+[
+  {
+    "id": "01",
+    "slug": "recovery",
+    "name": "TRACEBACK · QE",
+    "combo": [
+      "Waza",
+      "Harness Leaderboard",
+      "PEB"
+    ],
+    "branch": "exp/01-recovery",
+    "plan": "plans/01-recovery.md",
+    "kind": "trace",
+    "evidence": [
+      "recovery",
+      "receipts",
+      "calls"
+    ],
+    "comparison": [
+      "A",
+      "S",
+      "B"
+    ],
+    "required_modes": {
+      "Waza": "runtime",
+      "Harness Leaderboard": "method-control",
+      "PEB": "paper-protocol"
+    }
+  },
+  {
+    "id": "02",
+    "slug": "rag",
+    "name": "RuleLens",
+    "combo": [
+      "AutoRAG",
+      "TRIDENT"
+    ],
+    "branch": "exp/02-rag",
+    "plan": "plans/02-rag.md",
+    "kind": "search",
+    "evidence": [
+      "retrieval",
+      "citations",
+      "abstention"
+    ],
+    "comparison": [
+      "A",
+      "S",
+      "B"
+    ],
+    "required_modes": {
+      "AutoRAG": "runtime",
+      "TRIDENT": "paper-protocol"
+    }
+  },
+  {
+    "id": "03",
+    "slug": "approval",
+    "name": "SOVIA BOA",
+    "combo": [
+      "Proof-Carrying Claims",
+      "Remit"
+    ],
+    "branch": "exp/03-approval",
+    "plan": "plans/03-approval.md",
+    "kind": "scope",
+    "evidence": [
+      "claims",
+      "rule-map",
+      "decisions"
+    ],
+    "comparison": [
+      "A",
+      "S",
+      "B"
+    ],
+    "required_modes": {
+      "Proof-Carrying Claims": "paper-protocol",
+      "Remit": "paper-protocol"
+    }
+  },
+  {
+    "id": "04",
+    "slug": "sql",
+    "name": "MatchDesk · QE",
+    "combo": [
+      "IntentGuard",
+      "Badgers"
+    ],
+    "branch": "exp/04-sql",
+    "plan": "plans/04-sql.md",
+    "kind": "sql",
+    "evidence": [
+      "data-lineage",
+      "faults",
+      "independent-total"
+    ],
+    "comparison": [
+      "A",
+      "S",
+      "B"
+    ],
+    "required_modes": {
+      "IntentGuard": "runtime",
+      "Badgers": "runtime"
+    }
+  },
+  {
+    "id": "05",
+    "slug": "orbit",
+    "name": "ORBIT",
+    "combo": [
+      "autoQA",
+      "AG-UI"
+    ],
+    "branch": "exp/05-orbit",
+    "plan": "plans/05-orbit.md",
+    "kind": "ui",
+    "evidence": [
+      "browser",
+      "events",
+      "ledger"
+    ],
+    "comparison": [
+      "A",
+      "S",
+      "B"
+    ],
+    "required_modes": {
+      "autoQA": "runtime",
+      "AG-UI": "runtime"
+    }
+  },
+  {
+    "id": "06",
+    "slug": "speech",
+    "name": "Second Count",
+    "combo": [
+      "Cohere Transcribe 2 Nano"
+    ],
+    "branch": "exp/06-speech",
+    "plan": "plans/06-speech.md",
+    "kind": "speech",
+    "evidence": [
+      "audio-index",
+      "transcripts",
+      "turns"
+    ],
+    "comparison": [
+      "A",
+      "S",
+      "B"
+    ],
+    "required_modes": {
+      "Cohere Transcribe 2 Nano": "runtime"
+    }
+  },
+  {
+    "id": "07",
+    "slug": "tracking",
+    "name": "SOVIA ML",
+    "combo": [
+      "MLflow Tracking"
+    ],
+    "branch": "exp/07-tracking",
+    "plan": "plans/07-tracking.md",
+    "kind": "forecast",
+    "evidence": [
+      "tracking-runs",
+      "delayed-outcomes",
+      "rollback"
+    ],
+    "comparison": [
+      "A",
+      "S",
+      "B",
+      "C"
+    ],
+    "required_modes": {
+      "MLflow Tracking": "runtime"
+    }
+  }
+]

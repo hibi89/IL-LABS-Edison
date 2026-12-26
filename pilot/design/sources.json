@@ -1,0 +1,38 @@
+{
+  "ml": {
+    "repo": "hibi89/IL-LABS-SOVIA",
+    "ref": "feature/sovia-ml",
+    "commit": "69681de60544850d6e25272e568207302f7746da",
+    "files": {
+      "benchmarks/__init__.py": "20e0b0ee28c760eef285498fc2c6d98d16480021",
+      "benchmarks/operations.py": "7dbf99a0a5ced2828722745b47e4afc2f8efc6c0",
+      "benchmarks/later.py": "a6232ecf898f6cfe9d14a1bff54e89f4e7171925",
+      "benchmarks/hidden_shift.py": "0d9c0b7d64618283aacffd2a7962fe2f5cbcc9c0",
+      "sovia_ml/__init__.py": "0d50af0ed471d7f0975860f35c13ded20360b8a7",
+      "sovia_ml/adapters.py": "008bd0fdbc372e2b8b78218f163dc86c4eb07b40",
+      "sovia_ml/models.py": "ced85691669f5addcb04ab5b12b9f0bffde6d8fd",
+      "sovia_ml/core.py": "efd4b7969e4d71cc5f485276f7fb8f343a67f906",
+      "sovia_ml/operations.py": "69aa518f72397845f805d6a0732a1b1cd4e9cb0a"
+    }
+  },
+  "q": {
+    "repo": "hibi89/IL-LABS-Quality-Engine",
+    "ref": "main",
+    "commit": "9c9876eaa0fc1c1f0a97ce88c715d761d25e361b",
+    "files": {
+      "examples/sqlite_pilot.py": "1d50658b882ca2a0b4f5089b12d0f0cd7a06abd5",
+      "quality_engine/adapter.py": "71f66756d86d852afbb7dbeef02b3297605f07e2",
+      "quality_engine/contracts.py": "5ba42bb86ba2534543e113777da16a76e513200d",
+      "quality_engine/__init__.py": "8651a4d3bfe968dc6ddcc51e87dff701fc996785"
+    }
+  },
+  "v": {
+    "repo": "hibi89/second-count-voice",
+    "ref": "main",
+    "commit": "56c37f6877e35ee57f1a6d70208dc4ba10c31b18",
+    "files": {
+      "dialog.mjs": "5a337b7e9e6490b04ad7db3a314e99f58278249a",
+      "intent.mjs": "fd10bd41bb70549c23ad7843ddb3c1ea751ce778"
+    }
+  }
+}

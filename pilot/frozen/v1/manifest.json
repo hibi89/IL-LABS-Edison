@@ -1,0 +1,22 @@
+{
+  "python": "3.12.16",
+  "node": "v24.24.0",
+  "inputs": {
+    "A.jsonl": "88cf2a1653f32bc77d31e6256f817b5eaaacb4ac5e93f0b8860c317fe94d931b",
+    "B.jsonl": "21740343ba282d0b41e328eb45f172f07a81d4554a8f2af4e398b6930b32fdb6",
+    "control.json": "1abffef9e302f82e4c6540172d657aeef1e57d293bda91f5f2d2fbdcf59be1a8",
+    "forecasts.jsonl": "ee5c2e477a24089cff61975f8dce6379185e4bbfa55db80678690dccbb6b4951",
+    "inputs.jsonl": "5145ccb9c75107d8d4044dfbd6490df8642a850102f2cccdaf38ad941c4f4c73",
+    "outcomes.jsonl": "ca4d7201a7dff16549e87d55ea5c8b10cfaa2bcd7fcaa1f115fff577b5e29c46",
+    "truth.jsonl": "19e850bcddac29c3e55cb8aeb95b77142ea23a220858315a4e16accf3390bae5"
+  },
+  "source_files": "c2ddf3151785d76c5588fbee7fd9734cbf40c5444f86cdd134ae2f3544d80da4",
+  "plan": "7cf15321fc7bba0267235a300d02493c227e6f65050a5e1f525efc51cea58cdf",
+  "code": {
+    "capture.py": "590edf22afc5465b9600e022d0ddfa2c0e2b3331def1f26cdebc3a6d00d7ffc0",
+    "cases.py": "8b8ac111dc24f335055bad5a2e7e7fd07817fc21881666a880401d54e6a45f82",
+    "voice.mjs": "9a61b0f9ef908691bceaecd00c77e2c7d0f8c88f4fd640466e26d47e6057503c",
+    "policies.py": "76c4662a565ca5a1d44d268b0d2a062603016061c1ff58824ad7571efba9137c",
+    "common.py": "9393ab4302d48c22ce135abd50875f63c48555e2fc99a40fe642174c85c01553"
+  }
+}

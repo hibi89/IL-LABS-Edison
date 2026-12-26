@@ -1,0 +1,93 @@
+{
+  "as_of": "2026-12-26 KST",
+  "github": {
+    "qe": {
+      "repository": "hibi89/IL-LABS-Quality-Engine",
+      "ref": "main",
+      "sha": "9c9876eaa0fc1c1f0a97ce88c715d761d25e361b"
+    },
+    "ml": {
+      "repository": "hibi89/IL-LABS-SOVIA",
+      "ref": "feature/sovia-ml",
+      "sha": "69681de60544850d6e25272e568207302f7746da"
+    },
+    "sp": {
+      "repository": "hibi89/IL-LABS-SOVIA",
+      "ref": "main",
+      "sha": "32bc245cf5ff81a951504eca2dd2994ac44f0502"
+    },
+    "vc": {
+      "repository": "hibi89/second-count-voice",
+      "ref": "main",
+      "sha": "56c37f6877e35ee57f1a6d70208dc4ba10c31b18"
+    },
+    "tr": {
+      "repository": "hibi89/SOVIA-TRACEBACK",
+      "ref": "main",
+      "sha": "0302a4694c5b0884871bf3d465c27664c2538cda"
+    },
+    "ne": {
+      "repository": "hibi89/Nebius-AI-Builder-2027",
+      "ref": "main",
+      "sha": "2141415229df72c35b89aa609682b19d8953797a"
+    },
+    "ma": {
+      "repository": "hibi89/Machine-Age-2027",
+      "ref": "main",
+      "sha": "beba20def67bbf09e0ee7a102f03a6f3025550d8"
+    },
+    "co": {
+      "repository": "hibi89/Cognizant-Open-Agentic-Web-2027",
+      "ref": "main",
+      "sha": "1d98c5dc33cc0141bc0174c93106339d2e4a5ce3"
+    },
+    "ar": {
+      "repository": "hibi89/Arbitrum-Robinhood-Buildathon-2027",
+      "ref": "main",
+      "sha": "60c157637c97c1333d3abb36e111c623e9342e05"
+    },
+    "tw": {
+      "repository": "hibi89/Twilio-Voice-AI-Hackathon-2027",
+      "ref": "main",
+      "sha": "0fd41e7d47a1d6079b610bbbb064f9a5ea78e290"
+    }
+  },
+  "references": {
+    "waza": {
+      "repository": "microsoft/waza",
+      "ref": "main",
+      "sha": "5b1fa2dffcfa5bf66ae966ced5c16d88db8c9baa"
+    },
+    "autoRAG": {
+      "repository": "Marker-Inc-Korea/AutoRAG",
+      "ref": "main",
+      "sha": "38bbb48043403a7658bdb17d24b01981002f0763"
+    },
+    "intent": {
+      "repository": "kilianhuang/intentguard",
+      "ref": "main",
+      "sha": "16f3e9d41c9836fbe2da03c535856b0cdf2aaa25"
+    },
+    "badgers": {
+      "repository": "Fraunhofer-IESE/badgers",
+      "ref": "main",
+      "sha": "427b06c4607a32629133073ce69ad62db7ea7a03"
+    },
+    "autoQA": {
+      "repository": "VerDevWeb/autoQA",
+      "ref": "main",
+      "sha": "8cb0988ddbf78916eb97c5461263b9a428f42967"
+    },
+    "agui": {
+      "repository": "ag-ui-protocol/ag-ui",
+      "ref": "main",
+      "sha": "3b3b0dec306e39ab0cda61db0a4e4c05efadc170"
+    },
+    "mlflow": {
+      "repository": "mlflow/mlflow",
+      "ref": "master",
+      "sha": "3f12af5aa13e6a4769afe76c8129d81a26b7a735"
+    }
+  },
+  "reference_status": "Source references only. Resolve compatible dependency versions and model revisions before running. No install or upstream run asserted."
+}

@@ -1,0 +1,38 @@
+{
+  "version": 2,
+  "source": "synthetic",
+  "legacy_seed": 4213,
+  "evaluation_seeds": [
+    94351,
+    94352,
+    94353,
+    94354,
+    94355,
+    94356,
+    94357,
+    94358
+  ],
+  "scope": "nebius / demo / p1",
+  "first_hour": 500,
+  "end_exclusive": 800,
+  "profiles": [
+    "steady",
+    "delayed",
+    "return",
+    "wave",
+    "special",
+    "ramp"
+  ],
+  "policy": {
+    "window": 20,
+    "threshold": 2.0,
+    "clip": 10.0
+  },
+  "hold_rules": {
+    "steady_mae_increase_minutes": 0.1,
+    "max_other_mae_increase_minutes": 0.25,
+    "required_delay_improvement": 1.0,
+    "new_mismatch_limit": 0
+  },
+  "comment": "Follow-up after batch 1. Compare identical pooled and kind-specific rules. Freeze all secondary seeds and the window before inspecting new data. This is a new sample from the same generator, not an independent audit."
+}
