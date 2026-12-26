@@ -25,8 +25,8 @@ def lines(p,items):
 
 def peak():
     if os.name=='nt':
-        buf=(ctypes.c_size_t*12)()
-        if ctypes.windll.psapi.GetProcessMemoryInfo(ctypes.windll.kernel32.GetCurrentProcess(),ctypes.byref(buf),ctypes.sizeof(buf)):
+        buf=(ctypes.c_size_t*10)()
+        if ctypes.windll.psapi.GetProcessMemoryInfo(ctypes.c_void_p(-1),ctypes.byref(buf),ctypes.sizeof(buf)):
             return round(buf[1]/1048576,2)
     return None
 
@@ -62,7 +62,7 @@ def run(lane,generate,policy,versions,extras=(),setup=None,finish=None):
     data=[p for f,p,y in cases]
     gold=[y for f,p,y in cases]
     inputs=[dict(case_id=f'{lane}-{seed}-{i}',family_id=str(f),payload_sha256=hashof(p)) for i,(f,p,y) in enumerate(cases)]
-    files={'inputs':'inputs.jsonl','ledger-of-scores':'ledger.jsonl'}
+    files={'inputs':'inputs.jsonl','ledger-of-scores':'scores.jsonl'}
     lines('inputs.jsonl',inputs)
     lines('private.jsonl',data)
     lines('oracle.jsonl',gold)
@@ -117,6 +117,7 @@ def run(lane,generate,policy,versions,extras=(),setup=None,finish=None):
                     before=observations[base][i]['value'],after=rows[i]['value'],expected=gold[i]) for i in ids]
                 stats[arm][base+'_'+name]=len(ids)
     if finish:finish(data,gold,observations,env,ctx)
+    lines(files['ledger-of-scores'],ledger)
     if aux:
         files['additional']='additional.jsonl'
         lines('additional.jsonl',aux)
