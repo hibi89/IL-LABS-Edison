@@ -1,0 +1,134 @@
+{
+  "05": {
+    "errors": {
+      "A": [
+        8,
+        0,
+        8
+      ],
+      "S": [
+        0,
+        0,
+        0
+      ],
+      "noAuto": [
+        0,
+        0,
+        0
+      ],
+      "noAG": [
+        0,
+        0,
+        0
+      ],
+      "C": [
+        0,
+        0,
+        0
+      ],
+      "Xpass": [
+        8,
+        6,
+        8
+      ],
+      "Xhold": [
+        0,
+        8,
+        8
+      ]
+    },
+    "added": {
+      "S": 0,
+      "noAG": 0,
+      "noAuto": 0
+    },
+    "stop": true,
+    "hashes": {
+      "browser.jsonl": "88a580aa7b22c2e98331fd7a66a8831b0cfd6f6cf82ce70b77631c80cf171b4c",
+      "input.json": "5c1d1568f0b4956bd0848ebef8c7a75bec38710109f4aae20c19c29120a4293d",
+      "lock.json": "63dca6e1ed33faf226f9f2a7d2afe52927768bb73a5afbf90750cb4b8f3afe2c",
+      "monitor.json": "e51b9d63c1c95d1ed3987c6048bc6695b954d9405fd26ece0a1df05eb4cd664e",
+      "scores.json": "e5df4e3dc1851b1ecc054ad92b858f763ee9fd0895355381b3e603f781b0b539",
+      "summary.json": "7cd06daf349c8e063fc2177153e9af24ff536d9dac36a004676fe77db047e2ec"
+    }
+  },
+  "01": {
+    "errors": {
+      "A": [
+        8,
+        0,
+        0
+      ],
+      "Xpass": [
+        8,
+        0,
+        0
+      ],
+      "Xhold": [
+        0,
+        8,
+        8
+      ],
+      "S": [
+        0,
+        0,
+        0
+      ],
+      "P": [
+        0,
+        0,
+        0
+      ],
+      "H": [
+        0,
+        0,
+        0
+      ],
+      "HP": [
+        0,
+        0,
+        0
+      ],
+      "W": [
+        0,
+        0,
+        0
+      ],
+      "WH": [
+        0,
+        0,
+        0
+      ],
+      "WHP": [
+        0,
+        0,
+        0
+      ],
+      "WP": [
+        0,
+        0,
+        0
+      ]
+    },
+    "added": {
+      "S": 0,
+      "HP": 0,
+      "WP": 0,
+      "WH": 0,
+      "W": 0,
+      "H": 0,
+      "P": 0
+    },
+    "stop": true,
+    "hashes": {
+      "grade.json": "f92a8543ac182e8615bd47af0b2f500a1be4bc0749654f4e36f82c14d6970dc6",
+      "input.json": "69f0baeb08acf204aa718f2d4766aec57e9faa3629dacabbbd286d0705f78e98",
+      "lock.json": "2574c1f391e9c30b60e61dbf524a0350ff09cb998fe36d276fa61774cd7eb754",
+      "monitor.json": "2bd492c89a85713718cacec423a90e4e1d0da55e7d224f270b5c957ce92a29fa",
+      "observations.json": "623e43464582a8bf20362f0966c3bbc7d61784b630f06f7a9ea3b86bbca64248",
+      "receipt.json": "0cdf6d923e9181956ccaa0b0fa806e1e316a82dc720ff5f73c0ccdffc393d5da",
+      "scores.json": "da170565d430f1b75dc81a952c6958316e8cbb80cd08288233ed914903e703bd",
+      "summary.json": "f07eb382f5f18f6834090e795ca00c75ffd7bc583f80b50ded53e160bbe51141"
+    }
+  }
+}
