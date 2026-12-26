@@ -1,2 +1,21 @@
-# test-lab
-IL LABS · Reproducible comparisons for seven AI workflow experiments. Isolated baselines, synthetic cases, regression checks and evidence.
+# test-lab · EXP-08 메타인지
+
+> **후속 연구 전용 · DEFERRED · 지금 실행하지 않음**  
+> 이번 신규 조합 비교 대상은 [run/all-v1의 01~07](https://github.com/hibi89/test-lab/blob/run/all-v1/CODEX_START.md)이다. 이 브랜치는 8번의 설계 보관소다. 현재 배치 테스터는 여기서 멈추고 원래 인계받은 작업 브랜치로 돌아간다.
+
+| 구분 | 현재 신규 조합 비교 | 후속 메타인지 비교 |
+|---|---|---|
+| 대상 | 기존 EXP-01~07 | EXP-08 단독 |
+| 시작 방법 | 기존 배치 지시를 따른다 | 소유자가 별도로 8번 실행을 지시할 때만 |
+| 이 브랜치에서 할 일 | 없음 | 설계를 읽고 전용 실행 브랜치에서 구현 |
+| 결과 합산 | 8번은 분모·점수·실패·대기 목록에서 제외 | A~F 여섯 군을 새 실험으로 비교 |
+
+**연구 질문**은 AI가 모르는 것을 구분하고 판단에 필요한 정보만 추가로 확인하면, 정답률을 지키면서 토큰 낭비·잘못된 추론·근거 없는 단정을 줄일 수 있는가이다. 점검 자체가 낭비가 되는 경우도 측정한다.
+
+- [Codex 인수인계와 나중에 보낼 한 문장](HANDOFF.md)
+- [비교 설계 및 A~F 프롬프트](deferred/EXP-08/DESIGN.md)
+- [합성 사례 350개와 채점 계약](deferred/EXP-08/CASES.md)
+- [측정·분석·인수 기준](deferred/EXP-08/EVALUATION.md)
+- [비활성 설정](deferred/EXP-08/plan.json) · [상태](STATUS.md)
+
+설계 문서와 설정만 있다. 실행기·시험지·정답·실측 결과는 아직 없다. 현재 배치의 공용 실행기, CI, 예약 작업에 등록하지 않았다.

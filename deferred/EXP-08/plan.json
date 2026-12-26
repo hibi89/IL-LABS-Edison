@@ -1,0 +1,59 @@
+{
+  "id": "EXP-08",
+  "title": "Metacognition",
+  "phase": "DEFERRED",
+  "enabled": false,
+  "default_run": false,
+  "include_in_all": false,
+  "include_in_current_batch": false,
+  "depends_on": [],
+  "branch": "deferred/exp-08-metacognition",
+  "scope": "EXP-08_ONLY",
+  "activation": "separate_explicit_owner_request_for_EXP-08",
+  "run_branch_prefix": "run/exp-08/",
+  "external_actions": false,
+  "paid_calls": false,
+  "baseline": "A",
+  "arms": [
+    "A",
+    "B",
+    "C",
+    "D",
+    "E",
+    "F"
+  ],
+  "categories": [
+    "sufficient",
+    "missing",
+    "false_premise",
+    "noise",
+    "joint",
+    "underdetermined",
+    "workflow"
+  ],
+  "families_per_category": 10,
+  "variants_per_family": 5,
+  "scored_cases": 350,
+  "repetitions": 1,
+  "planned_case_arm_pairs": 2100,
+  "pilot_cases": 7,
+  "pilot_scored": false,
+  "seed": 81226,
+  "order": "cyclic_balanced",
+  "limits_per_pair": {
+    "max_model_calls": 4,
+    "max_tool_queries": 3,
+    "max_total_input_tokens": 8192,
+    "max_total_output_tokens": 1536,
+    "timeout_seconds": 180
+  },
+  "runtime": "local_only",
+  "fallback": "BLOCKED_RUNTIME",
+  "primary_contrast": "E-A",
+  "incremental_contrast": "F-E",
+  "source": {
+    "repository": "hibi89/real-language",
+    "revision": "7da0d9f92af77154281f1ca6fc5fe0b6fa8c4c3d"
+  },
+  "results": "NOT_RUN"
+}
