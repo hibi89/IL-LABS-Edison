@@ -1,0 +1,73 @@
+{
+  "version": 1,
+  "pilot_sha": "91d15334f18ab960bfbd0f00727054b7cf3cc4b7",
+  "order": [
+    "T01",
+    "T02",
+    "T03"
+  ],
+  "warmup": 1,
+  "repeats": 7,
+  "seeds": {
+    "dev": 4213,
+    "test": 9173,
+    "recheck": 16001
+  },
+  "T01": {
+    "tasks": [
+      8,
+      24,
+      64
+    ],
+    "profiles": [
+      "uniform",
+      "skills",
+      "dag",
+      "combined"
+    ],
+    "per_cell": 5,
+    "invalid_per_split": 6,
+    "workers": 4,
+    "solver_seconds": 2,
+    "solver_threads": 1
+  },
+  "T02": {
+    "classes": [
+      "clean",
+      "approval",
+      "schema",
+      "evidence",
+      "timeout",
+      "duplicate",
+      "order",
+      "wrong_target",
+      "retry",
+      "incomplete",
+      "mixed"
+    ],
+    "per_class": 10
+  },
+  "T03": {
+    "scenes": [
+      "edge",
+      "occlusion",
+      "gradient",
+      "chart",
+      "particles",
+      "timeline"
+    ],
+    "sizes": [
+      [
+        320,
+        180
+      ],
+      [
+        640,
+        360
+      ]
+    ],
+    "fps": 24,
+    "frames": 72,
+    "encoding": "cl100k_base"
+  }
+}
