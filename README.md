@@ -1,3 +1,5 @@
+> **SMAX² 연계 설계 전용 브랜치** · [에디슨 상세 설계와 인계 기준](docs/smax/DESIGN.md) · [운영진 로직도](https://github.com/hibi89/SMAX/blob/ops/square/docs/square/OPERATIONS.md)
+
 # 트렌드 실험실 · IL LABS
 
 **[코덱스 시작](CODEX_START.md) · [비교 설계](trend-lab/BLUEPRINT.md) · [진행 상태](STATUS.md) · [인수인계](HANDOFF.md)**
