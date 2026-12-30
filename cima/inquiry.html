@@ -1,0 +1,149 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; form-action 'none';base-uri 'none'">
+<title>CIMA · 질문을 발명하는 팀</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f6f5ef;color:#112c2e;font:15px/1.65 system-ui,"Malgun Gothic",sans-serif;font-variant-numeric:tabular-nums;word-break:keep-all;overflow-wrap:anywhere}
+main,.head{max-width:1150px;padding:25px 30px;margin:auto}
+header{background:#102f32;color:white}.head,.row{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px}
+header b{letter-spacing:4px;font-size:23px}header small,.hero small{color:#b8e7cc}
+h1,h2,h3,p{margin:0}h1{font-size:clamp(27px,4vw,46px);letter-spacing:-1.6px;line-height:1.28;margin:8px 0 16px}
+h2{font-size:20px;letter-spacing:-.6px;margin:0 0 10px}h3{font-size:16px;margin:12px 0}
+p{margin:6px 0}small,.muted,footer{font-size:13px;color:#4e6963}
+section{background:white;border:1px solid #d8e2df;border-radius:18px;padding:23px;margin-bottom:17px;min-width:0}
+.hero{background:#163e41;color:#fcfff8;padding:30px;display:grid;gap:25px;grid-template-columns:1.6fr 1fr;align-items:center}
+.hero p{color:#dbebe4}.big{font-size:38px;line-height:1.2;font-weight:780;color:#c5f8b7;letter-spacing:-1px;margin:8px 0}
+.grid{display:grid;gap:16px;grid-template-columns:.95fr 1.05fr}.grid>*{min-width:0}
+button,input,select{font:inherit;color:inherit;max-width:100%;padding:8px 12px;border:1px solid #ccdad5;border-radius:9px;background:white}
+button,select{cursor:pointer}button:hover{border-color:#006754}button.on,.go{background:#106456;color:white;border-color:#106456}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #af8432;outline-offset:2px}
+nav{display:flex;flex-wrap:wrap;gap:6px;margin-top:16px}label{display:block;margin:10px 0;font-size:14px}
+input{width:100%;background:#f6f8f3;margin-top:5px;font-size:16px}
+.parts{display:grid;grid-template-columns:1fr 1fr;gap:10px}.strip{padding:12px 15px;border-radius:12px;background:#eff3ed;margin:12px 0}
+.good{color:#066451;font-weight:bold}.bad{color:#a03b18;font-weight:bold}
+.rail{display:grid;gap:8px;grid-template-columns:repeat(4,1fr);margin:12px 0}.rail button{text-align:left;padding:14px}.rail strong{display:block;font-size:21px}.rail span{font-size:13px}
+.inspect{display:flex;gap:10px;justify-content:space-between;align-items:center;padding:11px 0;border-bottom:1px solid #e2ebe7}
+.inspect b{white-space:nowrap}.answer{font-weight:740;font-size:23px;margin-top:10px}
+summary{cursor:pointer;margin-top:14px}article{overflow:auto}table{border-collapse:collapse;width:100%;white-space:nowrap;margin:12px 0}
+td,th{padding:8px 11px;text-align:right;border-bottom:1px solid #e5e9e5;font-size:14px}td:first-child,th:first-child{text-align:left}th{background:#f1f5ed}
+.track{height:12px;border-radius:10px;overflow:hidden;background:#edf2eb;margin:5px 0 14px}.track i{display:block;background:#d55f39;height:100%}.track i.pick{background:#137963}
+footer{padding-bottom:20px}.idle{color:#778680}
+@media(max-width:750px){main,.head{padding:14px}section,.hero{padding:17px}.grid,.hero{grid-template-columns:1fr;gap:0}.hero>div+div{margin-top:18px}.rail{grid-template-columns:1fr 1fr}.rail button{padding:9px}.big{font-size:29px}}
+</style></head>
+<body>
+<header><div class="head"><b>CIMA 2.0</b><small>IL LABS　/　에디슨　·　오프라인 실험 E2</small></div></header>
+<main><section class="hero"><div><small>학습 기록　/　목록 대조</small>
+<h1>스스로 반례를 찾는 팀</h1><p>목록에서 한 항목을 빼고 새 항목 하나를 넣는 일이야. CIMA가 자기 기준을 통과할 것 같은 잘못된 요청을 직접 만들어 보고, 놓친 조건을 배웠어.</p></div>
+<div><small>학습 사례 52건　·　시드 40개</small><div class="big" id="headline"></div><p>일반·변형·별도 생성 시험의 누적 오류</p><small>합성 사례의 반복 평가이며 실제 주문 성과는 미확인이야.</small></div></section>
+<section><h2>01　같은 요청을 이전 팀과 지금 팀에 맡겨 봐</h2><p>처음에는 새로 들어온 항목이 맞는지 놓쳤어. 아래 단계를 눌러서 어느 검사에서 판단이 바뀌었는지 확인해 봐.</p><div id="stages" class="rail"></div><div id="note"></div></section>
+<div class="grid"><section><div class="row"><h2>02　목록 바꿔보기</h2><small>실제 처리 없음</small></div>
+<nav id="examples"><button>처음 찾은 반례</button><button>정상 교체</button><button>잘못된 삭제</button><button>중복 등록</button></nav>
+<label>원래 목록 A<input id="A" maxlength="350" autocomplete="off"></label>
+<label>바뀐 목록 B<input id="B" maxlength="350" autocomplete="off"></label>
+<div class="parts"><label>삭제 요청 C<input id="C" maxlength="350" autocomplete="off"></label><label>추가 요청 D<input id="D" maxlength="350" autocomplete="off"></label></div>
+<p class="muted">숫자를 쉼표로 구분해. 각 목록은 비어 있지 않아야 하고 원래 목록에는 중복이 없어야 해. 순서는 무시해.</p><div class="row"><button class="go" id="apply">검사하기</button><button id="invent">새 반례 찾아보기</button></div>
+<div class="strip" id="change" aria-live="polite"></div><small>새 반례는 현재 입력을 한 곳씩 바꿔 찾는 시연이야. 학습 기록이나 운영 데이터는 바뀌지 않아.</small>
+</section>
+<section><h2>03　어디서 결론이 났을까?</h2><div id="result" aria-live="polite"></div><div id="steps"></div>
+<details><summary>어떤 방식으로 배웠나</summary><p>먼저 28건의 답을 보고 검사 순서를 골랐어. 이후에는 원본 목록을 그대로 두고 변경 결과나 요청을 한 곳씩 바꿔 후보를 만들었어. 현재 규칙은 통과하지만 기존 정상 사례의 공통점을 깨는 후보를 우선했어.</p>
+<p>한 번에 8건씩 새 답을 확인하고 규칙을 다시 찾았어. 정답은 별도 프로그램이 원래 목록에서 요청한 항목을 지우고 새 항목을 더해 확인해 줬어. 여기에는 첫 실험인 시드 201의 과정을 담았어.</p></details></section></div>
+<section><div class="row"><h2>04　어떤 질문이 도움이 됐을까?</h2><select aria-label="시험 종류" id="suite"><option value="new">별도 생성 시험</option><option value="shift">조건을 바꾼 시험</option><option value="blind">일반 시험</option></select></div>
+<p class="muted">세 방식 모두 정답 52건을 확인했어. 막대가 짧을수록 오류가 적어.</p><div id="chart"></div><div id="table"></div>
+<details><summary>0건의 범위와 한계</summary><div id="bound"></div><p>원본의 항목은 중복되지 않고, 한 개를 빼고 기존에 없던 한 개를 넣어야 해. 순서는 중요하지 않아. 이 가정이 달라지면 새로 검증해야 해.</p></details></section>
+<footer>재현 지문　<span id="proof"></span></footer>
+</main>
+<script id="record" type="application/json">__RECORD__</script>
+<script>
+'use strict';
+const $=id=>document.getElementById(id),d=JSON.parse($('record').textContent),fields=['A','B','C','D'];
+const fmt=n=>n.toLocaleString('ko-KR'),word=v=>v?'통과':'보류';
+const examples=[d.changed[0].row,[[12,14,16],[16,30,12],[14],[30]],[[12,14,16],[16,30,12],[12],[30]],[[12,14,16],[16,30,30],[14],[30]]];
+let position=0;
+const names={'len(A)=len(B)':'두 목록의 크기가 같은가','len(C)=1':'삭제 요청이 한 개인가','len(D)=1':'추가 요청이 한 개인가','len(C)=len(D)':'삭제와 추가 요청 수가 같은가','len(C)<len(D)':'추가 요청이 삭제보다 많은가','A minus B=C':'실제로 사라진 항목이 삭제 요청과 같은가','B minus A=D':'실제로 생긴 항목이 추가 요청과 같은가','D subset B':'추가 요청이 바뀐 목록에 들어 있는가','C subset B':'삭제 요청이 바뀐 목록에 남았는가'};
+function minus(a,b){return [...new Set(a.filter(n=>!b.includes(n)))]}
+function equal(a,b){return minus(a,b).length===0&&minus(b,a).length===0}
+function check(name,[A,B,C,D]){
+ switch(name){
+ case 'len(A)=len(B)':return A.length===B.length;
+ case 'len(C)=1':return C.length===1;
+ case 'len(D)=1':return D.length===1;
+ case 'len(C)=len(D)':return C.length===D.length;
+ case 'len(C)<len(D)':return C.length<D.length;
+ case 'A minus B=C':return equal(minus(A,B),C);
+ case 'B minus A=D':return equal(minus(B,A),D);
+ case 'D subset B':return !minus(D,B).length;
+ case 'C subset B':return !minus(C,B).length;
+ default:throw Error('확인하지 못한 규칙')
+ }}
+function reference([a,b,c,f]){
+ if(c.length!==1||f.length!==1||!a.includes(c[0])||a.includes(f[0]))return false;
+ const target=a.filter(n=>n!==c[0]).concat(f).sort((x,y)=>x-y);
+ const actual=b.slice().sort((x,y)=>x-y);
+ return target.length===actual.length&&target.every((v,i)=>v===actual[i]);
+}
+function decide(s,row){
+ const rule=d.steps[s].rule,path=[];
+ for(const [name,match,out] of rule.steps){
+  const v=check(name,row);path.push({name,v});
+  if(v===match)return {raw:out,path}
+ }
+ return {raw:rule.default,path};
+}
+function parse(){
+ const row=fields.map(k=>{
+  const parts=$(k).value.split(',').map(t=>t.trim());
+  if(parts.length>48||parts.some(t=>!/^[-+]?\d{1,6}$/.test(t)))throw Error('각 칸에 6자리 이하 정수를 1~48개 입력해 줘.');
+  return parts.map(Number)
+ });
+ if(new Set(row[0]).size!==row[0].length)throw Error('원본 목록에 중복 항목이 있어. 이번 연구의 입력 조건과 맞지 않아.');
+ return row
+}
+function fill(row){fields.forEach((k,i)=>$(k).value=row[i].join(', '))}
+function mark(i){Array.from($('examples').children).forEach((b,j)=>b.classList.toggle('on',i===j))}
+function clearResult(message){for(const k of ['result','stages','steps','note'])$(k).replaceChildren();$('change').textContent=message}
+function draw(){
+ let row;try{row=parse()}catch(e){clearResult(e.message);return}
+ const truth=reference(row),r=decide(position,row);
+ $('stages').replaceChildren();
+ d.steps.forEach((s,i)=>{
+  const b=document.createElement('button'),v=decide(i,row).raw;
+  b.className=i===position?'on':'';
+  b.innerHTML='<span>'+s.n+'건 학습</span><strong>'+word(v)+'</strong><span>기준과 '+(v===truth?'일치':'불일치')+'</span>';
+  b.onclick=()=>{position=i;draw()};$('stages').append(b)
+ });
+ $('note').textContent='기준 답은 '+word(truth)+'야. 현재 선택한 팀은 '+d.steps[position].n+'건으로 학습했어.';
+ const a=minus(row[0],row[1]),b=minus(row[1],row[0]);
+ $('change').textContent='실제 삭제　'+(a.join(', ')||'없음')+'　/　실제 추가　'+(b.join(', ')||'없음');
+ $('result').innerHTML='<div class="answer '+(r.raw===truth?'good':'bad')+'">'+word(r.raw)+'　·　'+(r.raw===truth?'기준과 일치':'오판')+'</div>';
+ $('steps').innerHTML=d.steps[position].rule.steps.map(([name],i)=>'<div class="inspect '+(r.path[i]?'':'idle')+'"><span>'+(i+1)+'　'+names[name]+'</span><b>'+(r.path[i]?r.path[i].v?'예':'아니오':'생략')+'</b></div>').join('')+'<p class="muted">검사 '+r.path.length+'개 사용　·　결론이 나면 나머지는 건너뛰어.</p>';
+}
+function invent(){
+ let row;try{row=parse()}catch(e){clearResult(e.message);return}
+ let attempts=0;const candidates=Array.from(new Set(row.flat())).slice(0,48);candidates.push(Math.max(...row.flat())+1);
+ for(let j of [3,2,1])for(let i=0;i<row[j].length;i++)for(let v of candidates){
+  if(row[j][i]===v||v>999999)continue;
+  const copy=row.map(a=>a.slice());copy[j][i]=v;
+  if(copy[j].join(', ').length>350)continue;
+  attempts++;
+  if(decide(position,copy).raw!==reference(copy)){
+   fill(copy);mark(-1);draw();$('change').textContent+=' · '+fields[j]+'의 '+(i+1)+'번째 값을 '+row[j][i]+'에서 '+v+'로 바꿔 오판을 발견했어.';return;
+  }
+ }
+ draw();$('change').textContent+=' · '+attempts+'가지 단일 변경에서 오판을 못 찾았어. 모든 경우를 확인한 건 아니야.'
+}
+function scores(){
+ const selected=d.scores[$('suite').value],labels={novel:'기존 사례 중 낯선 조건',sample:'새 사례 무작위 선택',contrast:'가정을 깨는 사례 우선'};
+ const peak=Math.max(1,...Object.values(selected).map(seq=>seq.at(-1).fp+seq.at(-1).fn));
+ $('chart').innerHTML=Object.entries(labels).map(([k,name])=>{let v=selected[k].at(-1);return '<div class="row"><b>'+name+'</b><span>'+fmt(v.fp+v.fn)+' / '+fmt(v.n)+'건 오류</span></div><div class="track"><i class="'+(k==='contrast'?'pick':'')+'" style="width:'+100*(v.fp+v.fn)/peak+'%"></i></div>'}).join('');
+ $('table').innerHTML='<article><table><thead><tr><th>누적 오류</th>'+d.steps.map(x=>'<th>'+x.n+'건 학습</th>').join('')+'</tr></thead><tbody>'+Object.entries(labels).map(([k,name])=>'<tr><td>'+name+'</td>'+selected[k].map(v=>'<td>'+fmt(v.fp+v.fn)+'</td>').join('')+'</tr>').join('')+'</tbody></table></article>';
+}
+const n=Object.values(d.scores).reduce((s,v)=>s+v.contrast.at(-1).n,0);
+const errors=Object.values(d.scores).reduce((s,v)=>s+v.contrast.at(-1).fp+v.contrast.at(-1).fn,0);
+$('headline').textContent=fmt(errors)+' / '+fmt(n)+'건';
+$('bound').textContent='별도로 식별자가 세 종류인 작은 목록을 열거했어. 원본과 결과 길이는 1~3, 삭제와 추가 요청 길이는 1~2야. 입력 '+fmt(d.finite.n)+'개 중 정상은 '+d.finite.valid+'개야. 시드 '+d.finite.errors.length+'개 중 '+d.finite.perfect+'개에서 모두 기준 답과 일치했어. 검사 순서와 표현까지 구분하면 '+d.finite.distinct+'종류가 나왔어.';
+$('proof').textContent=d.proof.slice(0,20);
+$('suite').onchange=scores;$('invent').onclick=invent;$('apply').onclick=draw;
+for(let k of fields)$(k).oninput=()=>{clearResult('입력이 바뀌었어. 검사하기를 눌러 줘.');mark(-1)};
+Array.from($('examples').children).forEach((b,i)=>b.onclick=()=>{fill(examples[i]);mark(i);draw()});
+fill(examples[0]);mark(0);scores();draw()
+</script></body></html>
