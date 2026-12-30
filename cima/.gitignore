@@ -6,3 +6,6 @@ STOP
 runs/
 records/
 local-study/
+records12/
+local12/
+*.attempt

@@ -6,7 +6,9 @@ CIMA(Collective Intelligence Meta-Architect)는 팀의 구성, 근거를 나누�
 
 [전체 설계도](cima/DESIGN.md) · [현재 구현과 검증 기록](cima/README.md) · [연구 소스](cima/)
 
-**CIMA 독립 실행판 1.1** · Python 3.11 이상에서 `cd cima` 후 `python lab.py run --open`을 실행하면 주문 검수와 목록 대조를 비교할 수 있다. [실행 방법](cima/README.md) · [모델 시험 및 한계](cima/RESULTS.md)
+**CIMA 1.2 · 팀 설계 연구실**　주문 검수와 한국어 고객 문의에서 설계자가 정한 팀과 자동 선택한 팀을 비교한다. 세대마다 후보 탐색 예산을 다시 나누고 실제로 필요한 역할만 호출해 비용을 확인한다. [실험 방법](cima/ARENA.md) · [검증 결과와 한계](cima/ARENA_RESULTS.md)
+
+모델 없이 시험하려면 Python 3.11 이상에서 `cd cima` 후 `python -B -m unittest test_arena`를 실행한다. 1.1의 [독립 모사판](cima/README.md)은 `python lab.py run --open`으로 열 수 있다.
 
 ---
 
