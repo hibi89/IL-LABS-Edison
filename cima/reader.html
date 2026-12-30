@@ -1,0 +1,140 @@
+<!DOCTYPE html><html lang="ko"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline';style-src 'unsafe-inline';connect-src 'none';form-action 'none';base-uri 'none'">
+<title>CIMA · 두 번째 독자</title>
+<style>
+:root{--ink:#133835;--paper:#f4f5ee;--line:#d3ddd6;--dark:#123c37;--muted:#536d64;--green:#076651;--mint:#bbf3ca;--warn:#9d4319}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);font:15px/1.6 system-ui,"Malgun Gothic",sans-serif;color:var(--ink);word-break:keep-all;overflow-wrap:anywhere}
+main{max-width:1136px;margin:auto;padding:0 28px 42px}header{border-bottom:1px solid var(--line)}
+.row,nav{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+nav{max-width:1136px;margin:auto;padding:20px 28px}.logo{font-weight:850;letter-spacing:4px;font-size:24px}
+small,.eyebrow,footer{font-size:13px;color:var(--muted)}.eyebrow{letter-spacing:1.6px;font-weight:700}
+.light{display:inline-block;background:#20825b;border-radius:100%;width:9px;height:9px;margin-right:7px}
+.intro{margin:37px 0 26px}h1,h2,h3,p{margin:0}h1{font-size:clamp(27px,4vw,44px);letter-spacing:-1.5px;line-height:1.3;margin:9px 0 12px}p{margin:8px 0}h2{font-size:20px;letter-spacing:-.6px}
+.layout{display:grid;grid-template-columns:1fr 1fr;gap:16px}.layout>*{min-width:0}
+section{padding:24px;border:1px solid var(--line);border-radius:20px;background:#fff}
+button,textarea{font:inherit;color:inherit}button{background:#fff;border:1px solid #cbd9d3;border-radius:10px;padding:9px 15px;cursor:pointer}button:hover{border-color:var(--green)}button:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid #7aaa42;outline-offset:2px}
+textarea{width:100%;padding:16px 17px;background:#f6f8f3;border-radius:12px;border:1px solid #cddbd1;resize:vertical;min-height:140px;line-height:1.85;margin:15px 0 0}
+.choices{display:flex;gap:7px;flex-wrap:wrap;margin:19px 0 15px}.choices button{font-size:13px;border-radius:30px;padding:6px 11px}
+.choices .on{background:var(--ink);color:white;border-color:var(--ink)}.primary{flex:1;background:var(--mint);border-color:#a5e3bb;font-weight:800}
+.right{background:var(--dark);color:white;border:0}.right small{color:#b6d5c7}.number{color:var(--mint);font-size:13px;font-weight:bold;letter-spacing:1px}
+#answer{font-size:38px;font-weight:760;letter-spacing:-1px;margin:7px 0}
+.step{padding:13px 0;border-top:1px solid #487069}.step b{font-size:16px}.step span{color:var(--mint)}
+.step div+div{font-size:14px;margin-top:3px;color:#cde2db}.dim{opacity:.65}
+#why{color:#d9e9e1;font-size:14px}.tag{padding:3px 9px;border-radius:6px;background:#eaf4e9;font-size:13px;color:var(--green)}
+.insight{margin-top:16px}.cols{display:grid;grid-template-columns:1fr 1fr;gap:15px;margin-top:18px}
+.label{font-size:13px;color:var(--muted);margin-bottom:7px}.tokens{display:flex;flex-wrap:wrap;gap:7px}.tokens span{background:#e4f4e8;border-radius:7px;padding:5px 10px}.tokens.neg span{background:#fbe9dc;color:var(--warn)}
+aside{margin-top:18px;line-height:1.75}details{border-top:1px solid var(--line);margin-top:18px;padding-top:14px}summary{cursor:pointer;font-weight:700}
+footer{margin-top:20px}#status{font-size:13px;color:var(--warn)}#history{border-left:3px solid #76b59a;padding-left:12px;margin-top:12px}#history:empty{display:none}
+@media(max-width:740px){.layout,.cols{grid-template-columns:1fr}nav,main{padding:14px}.intro{margin:12px 0 18px}section{padding:17px}#answer{font-size:32px}.logo{font-size:20px}}
+</style></head>
+<body><header><nav><div class="logo">CIMA <small>2.0</small></div><small><span class="light"></span>오프라인 실험　·　IL LABS 에디슨</small></nav></header>
+<main><div class="intro"><div class="eyebrow">LOCAL LAB　 /　 TEAM D</div><h1>같은 문의, 다른 판단</h1>
+<p>문장 끝을 바꿔 봐. CIMA가 어떤 역할을 부르고, 그 답이 달라지는지 바로 확인할 수 있어.</p></div>
+<div class="layout"><section><div class="row"><h2>문의 넣어보기</h2><span class="tag">합성 예문</span></div>
+<div id="choices" class="choices"></div><p id="lesson"></p>
+<label for="input"><small>이름과 연락처를 뺀 한국어 예문을 사용해.</small></label>
+<textarea id="input" maxlength="600" spellcheck="false" autocomplete="off" autocorrect="off"></textarea>
+<div class="row"><small id="count"></small><small>Ctrl + Enter로 판정</small></div>
+<p><label><input type="checkbox" id="disable"> 두 번째 역할 끄기</label></p>
+<div class="row"><button id="go" class="primary">다시 판정하기 ↗</button><button id="clear">비우기</button></div>
+<div id="status" role="status"></div>
+<p><small>모델 서버 연결 없이 이 탭에서 계산해. 입력을 파일이나 서버에 저장하지 않아.</small></p></section>
+<section class="right" aria-live="polite"><div class="row"><span class="number">판정 제안</span><small id="used"></small></div>
+<div id="answer"></div><div id="flow"></div><p id="why"></p><div id="history"></div>
+</section></div>
+<section class="insight"><div class="row"><h2>마지막 판단에 영향을 준 표현</h2><small>겹치는 글자 조각은 일부만 표시</small></div><div class="cols">
+<div><div class="label">긴급 쪽으로 작용</div><div class="tokens" id="positive"></div></div>
+<div><div class="label">일반 쪽으로 작용</div><div class="tokens neg" id="negative"></div></div></div>
+<details><summary>어떻게 팀을 골랐을까?</summary><p id="training"></p><p>글자 조각에 붙은 가중치의 합이 0보다 크면 긴급을 제안해. 색으로 표시한 조각은 학습 자료에서 나타난 연관성이야. 실제 상황의 원인을 보장하지 않아.</p><p id="validation"></p></details>
+</section><aside><b>실험 범위</b><p>여기서 긴급은 아직 해결되지 않았고 일을 진행할 수 없거나 오늘까지 조치가 필요한 문의야. 합성 문장으로 만든 연구용 분류기라 틀릴 수 있어. 실제 문의의 우선순위는 사람이 확인해야 해.</p></aside>
+<footer>로컬 실험 기록　<span id="sig"></span></footer></main>
+<script id="record" type="application/json">__BUNDLE__</script>
+<script>
+'use strict';
+const el=id=>document.getElementById(id),record=JSON.parse(el('record').textContent),model=record.model;
+const norm=s=>s.normalize('NFKC').toLowerCase().replace(/[^0-9가-힣a-z]/gu,'');
+function vector(text,view){
+ const parts=text.split(/[.?!。;\n]+/u).map(t=>t.trim()).filter(t=>norm(t));if(!parts.length)parts.push(text);
+ const scopes={full:[['A',text]],before:[['B',(parts.length>1?parts.slice(0,-1):parts).join(' ')]],last:[['T',parts.at(-1)]],ends:[['F',parts[0]],['T',parts.at(-1)]]};
+ const m=new Map();
+ for(const [tag,t] of scopes[view]){
+  const s=norm(t);
+  for(let n=1;n<=4;n++)for(let i=0;i+n<=s.length;i++)m.set(tag+s.slice(i,i+n),Math.sqrt(n));
+  for(let word of t.toLowerCase().match(/[가-힣0-9a-z]+/gu)||[]){
+   for(let i=1;i<=Math.min(4,word.length);i++){
+    m.set(tag+'^'+word.slice(0,i),Math.sqrt(i+1));m.set(tag+word.slice(-i)+'$',Math.sqrt(i+1))
+   }
+  }
+ }
+ const size=Math.sqrt([...m.values()].reduce((a,b)=>a+b*b,0))||1;
+ return Array.from(m.keys()).sort().map(k=>[k,m.get(k)/size]);
+}
+function score(role,text){
+ const r=model.roles[role],vec=vector(text,r.view),words=[];
+ if(r.method==='nearest'){
+  const sims=[[],[]];
+  for(const [s,y] of r.examples){
+   const z=new Map(vector(s,r.view));
+   sims[y].push(vec.reduce((a,[k,v])=>a+v*(z.get(k)||0),0));
+  }
+  const avg=l=>l.sort((a,b)=>b-a).slice(0,3).reduce((a,b)=>a+b,0)/Math.min(3,l.length);
+  return {value:avg(sims[1])-avg(sims[0]),words};
+ }
+ let value=0;
+ for(let [k,v] of vec){
+  if(!Object.hasOwn(r.weights,k))continue;
+  const part=r.weights[k]*v;value+=part;
+  words.push([k.slice(1).replace(/[\^$]/g,''),part]);
+ }
+ return {value:value+r.bias,words};
+}
+function classify(text,skip=false){
+ const [root,a,b]=model.rule,first=score(root,text),branch=first.value>0?a:b;
+ const second=skip||branch===root?null:score(branch,text);
+ return {first,second,branch,pred:Number((second||first).value>0)};
+}
+const example=[['업무 중단','문을 열 수가 없어 입장 업무가 전부 멈췄어요. 아직 해결되지 않았습니다.'],['마감 변경','대체 방식으로 일하고 있어요. 내일로 잡았던 납기가 오늘로 당겨졌습니다. 아직 처리 전입니다.'],['해결 알림','오늘 중으로 꼭 처리해야 해서 급히 보낸 요청입니다. 방금 문제를 해결했으니 닫아 주세요.'],['기한 여유','자동 정리가 안 되지만 직접 분류해서 일할 수 있어요. 다음 달까지만 부탁해요.']];
+const word=y=>y?'긴급':'일반',names={full:'전체 문장',last:'마지막 문장',before:'앞쪽 문장',ends:'첫 문장과 끝 문장'};
+function roleName(k){const r=model.roles[k];return names[r.view]+' · '+({centroid:'두 부류와 비교',margin:'경계 점수 계산',nearest:'비슷한 예문 찾기'})[r.method]}
+let previous=null;
+function tags(id,words,sign){
+ const box=el(id);box.replaceChildren();const seen=[];
+ for(const [text,v] of words.filter(x=>x[1]*sign>0).sort((a,b)=>Math.abs(b[1])-Math.abs(a[1]))){
+  if(text.length<2||seen.some(s=>s.includes(text)||text.includes(s)))continue;
+  const tag=document.createElement('span');tag.textContent=text;box.append(tag);seen.push(text);if(seen.length===6)break;
+ }
+ if(!seen.length)box.textContent='표시할 표현 없음';
+}
+function refresh(){
+ const text=el('input').value.trim(),off=el('disable').checked;
+ el('status').textContent='';el('flow').replaceChildren();el('history').textContent='';
+ if(!norm(text)||!/[가-힣]/.test(text)){
+   el('answer').textContent='입력 대기';el('used').textContent='';el('why').textContent='한국어 예문을 넣어 줘.';previous=null;
+   tags('positive',[],1);tags('negative',[],-1);return;
+ }
+ const v=classify(text,off),root=model.rule[0];
+ el('answer').textContent=word(v.pred);el('used').textContent=(v.second?'2개':'1개')+' 역할 사용';
+ function step(i,title,decision,note){
+   const div=document.createElement('div');div.className='step';
+   for(const s of [i+'　'+title+'　 /　'+decision,note]){const z=document.createElement('div');z.textContent=s;div.append(z)}
+   el('flow').append(div)
+ }
+ step('01',roleName(root),word(v.first.value>0),'문의가 긴급에 가까우면 여기서 멈춰.');
+ step('02',roleName(model.rule[2]),v.second?word(v.second.value>0):'생략',off?'두 번째 역할을 껐어.':v.second?'첫 답이 일반일 때만 마지막 상황을 다시 읽어.':'첫 판단에서 긴급으로 분류했어.');
+ el('why').textContent=v.second&&v.pred?'두 번째 역할이 첫 답을 긴급으로 바꿨어.':v.second?'두 역할 모두 일반으로 봤어.':'한 역할의 답을 사용했어.';
+ if(previous!==null)el('history').textContent='직전 판정 '+word(previous)+' → 지금 '+word(v.pred);
+ previous=v.pred;
+ const w=(v.second||v.first).words;tags('positive',w,1);tags('negative',w,-1);
+}
+function count(){el('count').textContent=el('input').value.length+' / 600자'}
+function use(i){el('lesson').textContent=i===3?'반례 · 기준 답은 일반이야. 두 번째 역할을 꺼서 비교해 봐.':'예문 기준 답 · '+word(i<2);el('input').value=example[i][1];el('disable').checked=false;previous=null;Array.from(el('choices').children).forEach((b,j)=>b.classList.toggle('on',i===j));count();refresh()}
+for(let i=0;i<example.length;i++){const b=document.createElement('button');b.textContent=example[i][0];b.onclick=()=>use(i);el('choices').append(b)}
+el('input').oninput=()=>{el('lesson').textContent='';count();el('status').textContent='수정한 문장은 다시 판정해야 해.';for(let b of el('choices').children)b.classList.remove('on');el('answer').textContent='수정 중';for(let id of ['flow','why','history','positive','negative','used'])el(id).replaceChildren()};
+el('input').onkeydown=e=>{if((e.ctrlKey||e.metaKey)&&e.key==='Enter')refresh()};
+el('go').onclick=el('disable').onchange=refresh;
+el('clear').onclick=()=>{el('lesson').textContent='';el('input').value='';el('disable').checked=false;for(let b of el('choices').children)b.classList.remove('on');count();refresh();el('input').focus()};
+el('training').textContent='CIMA가 '+model.training+'개의 합성 사례를 학습에 쓰고 12가지 읽기 방식에서 1,596가지 분기를 비교했어. 입력은 이 모델에 다시 학습되지 않아.';
+el('sig').textContent=model.signature.slice(0,16);el('validation').textContent=record.summary;
+use(0);
+</script></body></html>
