@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none';style-src 'unsafe-inline';script-src 'unsafe-inline';base-uri 'none';form-action 'none'">
+<title>CIMA 2.0 · 내가 가르치는 팀</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f6f1;color:#152f2b;font:16px/1.65 system-ui,"Malgun Gothic",sans-serif;word-break:keep-all;overflow-wrap:anywhere}
+header{background:#133a33;color:#eef9e9}main,.head{max-width:1064px;margin:auto;padding:18px 24px}.row,.head{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
+h1,h2,h3,p{margin:0}h1{font-size:clamp(25px,4vw,39px);letter-spacing:-1.2px;line-height:1.3}h2{font-size:20px}h3{font-size:17px}p{margin-top:8px}small,.muted{font-size:14px;color:#51685f}header small{color:#cce7d8}
+.intro{padding:18px 0 26px}.intro p{max-width:790px}.cards{display:grid;grid-template-columns:1.7fr 1fr;gap:16px;align-items:start}
+article,aside,.box{background:white;border:1px solid #dbe4db;border-radius:17px;padding:22px;min-width:0}.box{margin:16px 0}aside{background:#173d35;color:white}aside small,aside .muted{color:#c4ded1}
+button,select,input{border:1px solid #aec5ba;border-radius:9px;padding:10px 14px;font:inherit;background:white;color:#143931;max-width:100%}
+button,select,summary{cursor:pointer}button:hover{border-color:#064737;background:#ebf7ee}button:disabled{opacity:.5;cursor:default}
+button:focus-visible,input:focus-visible,summary:focus-visible,select:focus-visible{outline:3px solid #e19b24;outline-offset:2px}
+.green{background:#0e654d;color:white;border-color:#0e654d}.green:hover{background:#084735}.red{color:#963914;border-color:#deb19c}.big{font-size:46px;color:#c1f7a5;font-weight:760;line-height:1.5;font-variant-numeric:tabular-nums}
+#bar{display:grid;grid-template-columns:repeat(12,1fr);gap:4px;margin:13px 0}#bar i{height:7px;border-radius:8px;background:#48665d}#bar .filled{background:#baeea8}#bar .fail{background:#ffbd91}
+.data{padding:13px 0;display:flex;flex-wrap:wrap;gap:9px;border-bottom:1px solid #dfe7e1;align-items:center}.data b{flex:0 0 84px;font-size:14px}
+.chips{display:flex;flex-wrap:wrap;gap:5px}.chip{font-size:15px;background:#edf1ee;border-radius:6px;padding:4px 9px;font-weight:650;font-variant-numeric:tabular-nums}
+.remove{background:#fde7dc;color:#8f3a14}.add{background:#d6f3de;color:#0a5845}.hint{background:#f1f5ed;padding:12px 14px;border-radius:9px;margin:15px 0}
+.actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}.actions>*{flex:1 1 auto}label{display:block;font-size:14px;margin-top:9px}input{width:100%;font-size:16px;margin-top:3px}summary{padding:10px 0}
+ol{margin:10px 0;padding-left:22px}aside li{font-size:14px;margin:5px 0}#message{margin:10px 0;font-weight:bold}footer{color:#5c726a;padding:0 0 20px;font-size:13px}
+[hidden]{display:none!important}@media(max-width:750px){main,.head{padding:14px}.cards{grid-template-columns:1fr}article,aside,.box{padding:16px}.data b{flex:0 0 100%}.big{font-size:33px}.intro{padding:6px 0 18px}}
+</style></head>
+<body><header><div class="head"><b>CIMA 2.0　/　질문 실험실</b><small>IL LABS　·　에디슨　·　오프라인</small></div></header>
+<main><div class="intro"><h1>내 기준을 몇 번 만에 배울까?</h1>
+<p>목록에서 여러 항목을 빼고 같은 수만큼 새로 넣었어. 남은 항목의 순서가 바뀌어도 될까? 네가 답하면 그 답과 맞는 팀만 남겨. 마지막엔 새 목록으로 직접 시험해 봐.</p></div>
+<div class="cards"><article>
+<div id="question"><div class="row"><h2 id="title"></h2><small id="index"></small></div>
+<p class="muted" id="explain"></p><div id="rows"></div>
+<div class="hint" id="prompt"></div><div class="actions"><button class="green" id="yes">통과시킬게</button><button class="red" id="no">거절할게</button></div></div>
+<div id="done" hidden><h2 id="decision"></h2><div id="rules"></div><p class="muted" id="caution"></p>
+<div id="test"><h3 style="margin-top:18px">새 목록으로 시험하기</h3><small>한 칸에 1~64개 정수를 쉼표로 구분해. 원본과 요청은 중복 없이 입력해 줘.</small>
+<div id="fields"></div><div class="actions"><button id="try" class="green">검사하기</button><button id="rotate">결과 순서 뒤집기</button></div><div id="message" role="status"></div></div></div>
+<div class="row" style="margin-top:18px"><button id="undo">한 답 되돌리기</button><button id="reset">처음부터</button></div></article>
+<aside><small>이번 답과 일치하는 후보 팀</small><div id="count" class="big" aria-live="polite"></div><div id="bar"></div>
+<div id="progress"></div><p class="muted">첫 두 질문은 모든 팀의 공통 가정을 점검해. 그다음엔 의견이 가장 크게 갈리는 목록을 골라.</p>
+<ol id="history"></ol></aside></div>
+<section class="box"><h2>자동 시연</h2><p class="muted">아래에서 기준을 고르면 가상의 사용자가 대신 답해. 선택한 기준은 정답을 만드는 데만 쓰고, 팀을 고를 때는 답만 사용해. 시연을 시작하면 현재 답은 초기화돼.</p>
+<div class="actions"><select id="preset" aria-label="시연 기준"><option value="bothFront">새 항목을 앞에 두고 양쪽 순서 지키기</option><option value="retain">남은 항목 순서 지키기</option><option value="added">추가 목록 순서 지키기</option><option value="both">남은 항목과 새 항목의 순서 지키기</option><option value="remove">원본 순서대로 삭제 요청하기</option><option value="group">새 항목끼리 붙여 놓기</option><option value="front">새 항목을 앞에 놓기</option><option value="back">새 항목을 뒤에 놓기</option><option value="any">순서 무관</option><option value="capacity">범위 밖 · 6개 초과 거절</option><option value="low">실패 예시 · −90 미만 거절</option><option value="unseenId">실패 예시 · 503 거절</option></select><button id="play">한 번에 시연</button></div>
+<details><summary>이 실험이 모르는 것</summary><p>합성 목록 160개에 대해 다른 판단을 내리는 팀을 구분했어. 정렬, 공통 항목의 상대적 순서, 앞쪽 배치, 연속 배치만 비교해. 최대 세 조건을 동시에 쓰고 12번까지 질문해. 일치하는 팀이 하나여도 새 규칙에 맞는다는 보장은 없어.</p>
+<p>‘503 거절’을 시연해 봐. 학습 질문 중에는 503이 없어서 번호 제한을 발견할 수 없어. 같은 입력에 오래 동의해도 팀 전체가 함께 틀릴 수 있어.</p></details></section>
+<footer>연구 G3　·　시드 901　·　답과 입력은 이 창에만 남아. 새로고침하면 지워져. 실제 처리나 승인 기능은 없어.</footer></main>
+<script id="payload" type="application/json">__DATA__</script>
+<script>
+'use strict';
+const data=JSON.parse(document.getElementById('payload').textContent),$=id=>document.getElementById(id);
+const labels=['원본 A','결과 B','삭제 C','추가 D'],cols=['A','B','C','D'],trail=[];
+let node=data.root,preset='';
+function put(parent,tag,s,cl=''){const item=document.createElement(tag);item.textContent=s;item.className=cl;parent.append(item);return item}
+function valid([a,b,c,d]){
+ const set=x=>new Set(x),diff=(x,y)=>[...set(x)].filter(i=>!y.includes(i)),eq=(x,y)=>!diff(x,y).length&&!diff(y,x).length;
+ return a.length===set(a).size&&a.length===b.length&&d.length===set(d).size&&d.length===c.length&&eq(diff(a,b),c)&&eq(diff(b,a),d)
+}
+function check([k,i,j],x){
+ const a=x[i],b=x[j],asc=y=>y.every((v,h)=>!h||v>=y[h-1]);
+ if(k==='sorted')return asc(a);
+ if(k==='overlap')return a.filter(v=>b.includes(v)).join(',')===b.filter(v=>a.includes(v)).join(',');
+ const bits=a.map(v=>Number(b.includes(v)));
+ if(k==='leading')return asc(bits.reverse());
+ if(k==='adjacent')return !/10+1/.test(bits.join(''));
+ throw Error('operation')
+}
+function describe([k,i,j]){
+ const label=labels[i],other=labels[j];
+ if(k==='sorted')return label+'의 숫자가 오름차순이어야 해.';
+ if(k==='overlap')return label+'와 '+other+'에 공통으로 있는 항목의 순서를 지켜.';
+ return label+'에서 '+other+'에도 있는 항목을 '+(k==='leading'?'모두 앞에 둬.':'서로 붙여 놓아야 해.')
+}
+function fill(row){row.forEach((x,i)=>$(cols[i]).value=x.join(', '))}
+function examine(){
+ try{
+  const row=cols.map(k=>{const a=$(k).value.split(',').map(t=>t.trim());if(a.length>64||a.some(t=>!/^[-+]?\d{1,6}$/.test(t)))throw Error('각 칸에 여섯 자리 이하 정수를 1~64개 넣어 줘.');return a.map(Number)});
+  const good=valid(row),fail=node.team.find(op=>!check(op,row)),ok=good&&!fail;
+  let msg=good?(fail?'거절 · '+describe(fail):'후보 팀은 통과로 판단했어.'):'거절 · 삭제·추가 요청과 실제 바뀐 항목, 중복과 개수를 확인해.';
+  if(preset==='low'||preset==='unseenId'){
+   const truth=good&&(preset==='low'?Math.min(...row[1])>=-90:!row[1].includes(503));
+   msg+=' 시연 기준은 '+(truth?'통과':'거절')+'야. '+(truth===ok?'이번엔 일치해.':'팀이 놓친 조건이 있어.')
+  }
+  $('message').textContent=msg;
+ }catch(e){$('message').textContent=e.message}
+}
+function draw(){
+ const active=node.q!==undefined;
+ $('count').textContent=node.n+'개';$('progress').textContent=trail.length+' / 12개 답변';
+ $('bar').replaceChildren();$('history').replaceChildren();
+ for(let i=0;i<12;i++)put($('bar'),'i','',trail[i]?(trail[i].y?'filled':'fail'):'');
+ for(const t of trail)put($('history'),'li',(t.y?'통과':'거절')+'　'+t.from.n+' → '+t.to.n+'팀');
+ $('undo').disabled=!trail.length;$('question').hidden=!active;$('done').hidden=active;
+ if(!active){
+  const possible=node.team!==null;
+  $('decision').textContent=possible?'답과 맞는 후보가 하나 남았어':node.n?'여러 팀이 남아 판단을 보류했어':'모든 후보가 예상과 달랐어';
+  $('rules').replaceChildren();$('test').hidden=!possible;
+  $('caution').textContent=possible?'이 사례에서 후보를 하나로 좁혔어. 입력하지 않은 예외 조건은 놓칠 수 있어.':'이 답만으로 규칙을 정할 수 없어. 질문 기록을 검토하고 필요한 조건을 따로 확인해.';
+  if(possible){
+   const rules=put($('rules'),'ol','');
+   put(rules,'li','중복 없이 요청한 항목만 같은 수만큼 교체해.');
+   for(const op of node.team)put(rules,'li',describe(op));
+   if(!node.team.length)put(rules,'li','추가로 요구하는 순서 조건은 없어.');
+   const extra=preset==='low'?-101:preset==='unseenId'?503:9;
+   fill([[1,2,3,4],[8,extra,1,4],[2,3],[8,extra]]);examine()
+  }
+  return
+ }
+ const audit=node.q>=160,row=data.items[node.q];
+ $('index').textContent='질문 '+(trail.length+1)+' / 12';$('title').textContent=audit?'전부 바꿔도 괜찮아?':'이 순서로 바꿔도 괜찮아?';
+ $('explain').textContent=audit?'64개를 전부 빼고 64개를 새로 넣었어. 범위의 양 끝을 포함하고 1씩 증가해.':'주황색은 빠진 번호, 초록색은 새로 들어온 번호야.';
+ $('rows').replaceChildren();
+ row.forEach((x,i)=>{
+  const line=put($('rows'),'div','','data');put(line,'b',labels[i]);const chips=put(line,'div','','chips');
+  if(audit)put(chips,'span',x[0]+' 부터 '+x.at(-1)+' 까지','chip '+(i%2?'add':'remove'));
+  else for(const v of x)put(chips,'span',String(v),'chip '+(row[2].includes(v)?'remove':row[3].includes(v)?'add':''))
+ });
+ $('prompt').textContent=audit?'이 예시를 거절하면 현재 후보들이 표현할 수 없는 조건이 있다는 뜻이야.':'개수와 번호는 요청에 맞아. 순서가 네 기준과 맞는지 답해 줘.'
+}
+function answer(y){const next=node[y?'passBranch':'failBranch'];trail.push({from:node,to:next,y});node=next}
+function reset(){trail.length=0;node=data.root;preset=''}
+cols.forEach((key,i)=>{const l=put($('fields'),'label',labels[i]);const v=put(l,'input','');v.id=key;v.autocomplete='off';v.maxLength=600;v.oninput=()=>$('message').textContent='입력이 바뀌었어. 다시 검사해 줘.'});
+$('yes').onclick=()=>{answer(true);draw()};$('no').onclick=()=>{answer(false);draw()};
+$('undo').onclick=()=>{if(trail.length){preset='';node=trail.pop().from;draw()}};
+$('reset').onclick=()=>{reset();draw()};
+$('play').onclick=()=>{reset();preset=$('preset').value;while(node.q!==undefined)answer(data.demos[preset][node.q]);draw();$('done').scrollIntoView({block:'nearest'})};
+$('try').onclick=examine;$('rotate').onclick=()=>{$('B').value=$('B').value.split(',').reverse().join(',');examine()};draw()
+</script></body></html>
