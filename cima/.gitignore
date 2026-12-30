@@ -4,3 +4,5 @@ __pycache__/
 freeze.json
 STOP
 runs/
+records/
+local-study/

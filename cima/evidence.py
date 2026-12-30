@@ -10,7 +10,7 @@ def replay(path,cases=None,plan=None):
     data=first['cases'];seen={};values={k:{} for k in model.roles}
     for r in runs:
         ids=r['ids'];role=r['role']
-        if role not in values or len(ids)!=4 or ids not in [[x['id'] for x in data[j:j+4]] for j in range(0,16,4)]:raise ValueError('batch')
+        if role not in values or len(ids)!=4 or ids not in [[x['id'] for x in data[j:j+4]] for j in range(0,len(data),4)]:raise ValueError('batch')
         for i,v in zip(ids,r['values'],strict=True):
             if i in values[role] or type(v)!=int or v not in (0,1):raise ValueError('response')
             values[role][i]=bool(v)

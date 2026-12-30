@@ -1,7 +1,9 @@
 # CIMA 최종 설계도 1.1
 
 **SMAX² 집단지능 연구 · IL LABS 에디슨**
-Collective Intelligence Meta-Architect · 설계 기준판 · 제품 개발 및 검증 진행 중
+Collective Intelligence Meta-Architect · 설계 기준판
+
+> **실행판 1.1 인도**　아래의 예상 작업일, 미구현 항목, 시험 중단 상태는 설계 당시 기록이다. [실행 방법](README.md)과 [최종 검산 및 제한](RESULTS.md)에 이후 변경을 기록했다. 실행판의 범위는 정해진 두 합성 과제와 로컬 모델 비교다.
 
 ## 01　사용자가 마지막에 확인하는 결정
 

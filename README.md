@@ -6,7 +6,7 @@ CIMA(Collective Intelligence Meta-Architect)는 팀의 구성, 근거를 나누�
 
 [전체 설계도](cima/DESIGN.md) · [현재 구현과 검증 기록](cima/README.md) · [연구 소스](cima/)
 
-**연구 중간판** · [설계도 1.1](cima/DESIGN.md)은 다음 팀의 채택 판단에서 거꾸로 필요한 증거를 찾는다. 로컬 모델 예비 시험 16건 완료. 별도 32건 시험은 일시 정지 상태다. HTML 보고서 모듈이 없어 전체 실행 명령은 아직 사용할 수 없다.
+**CIMA 독립 실행판 1.1** · Python 3.11 이상에서 `cd cima` 후 `python lab.py run --open`을 실행하면 주문 검수와 목록 대조를 비교할 수 있다. [실행 방법](cima/README.md) · [모델 시험 및 한계](cima/RESULTS.md)
 
 ---
 
