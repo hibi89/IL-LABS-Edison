@@ -9,3 +9,6 @@ local-study/
 records12/
 local12/
 *.attempt
+local20/
+records20/
+*.failed
